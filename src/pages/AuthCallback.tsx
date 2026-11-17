@@ -1,20 +1,20 @@
 // ─────────────────────────────────────────────────────────────
 //  Heartlight Collective — Auth Callback Page
-//  Receives user back from auth.atlasisland.co magic link,
+//  Receives user back from auth.heartlightia.com magic link,
 //  fetches shared session, binds C.E.S. profile, then redirects.
 // ─────────────────────────────────────────────────────────────
 
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { fetchAtlasMe, bindCesToAtlasUser } from '../lib/atlasAuth'
+import { fetchHeartlightMe, bindCesToHeartlightUser } from '../lib/heartlightAuth'
 import { useSession } from '../lib/session'
 import { useUnifiedStorage } from '../hooks/useUnifiedStorage'
 
 export default function AuthCallback() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const { atlasSignIn } = useSession()
+  const { heartlightSignIn } = useSession()
   const unified = useUnifiedStorage()
   const [status, setStatus] = useState('Opening the sacred doorway...')
   const [error, setError] = useState('')
@@ -25,7 +25,7 @@ export default function AuthCallback() {
     const completeSignIn = async () => {
       try {
         setStatus('Recognizing your resonance...')
-        const me = await fetchAtlasMe()
+        const me = await fetchHeartlightMe()
 
         if (!me.success || !me.user?.email) {
           setError(me.error || 'Unable to recognize your session. Please try the magic link again.')
@@ -34,12 +34,12 @@ export default function AuthCallback() {
 
         const { email, cesProfileId } = me.user
 
-        // If the Atlas user already has a CES bound, find and sign in to that profile
+        // If the Heartlight user already has a CES bound, find and sign in to that profile
         if (cesProfileId) {
           setStatus(`Welcoming back ${cesProfileId}...`)
           const profile = await unified.findProfileByCES(cesProfileId)
           if (profile) {
-            atlasSignIn(me.user, profile)
+            heartlightSignIn(me.user, profile)
             navigate(returnTo)
             return
           }
@@ -52,12 +52,12 @@ export default function AuthCallback() {
         )
 
         if (matchedByEmail?.cesNumber) {
-          setStatus(`Binding ${matchedByEmail.cesNumber} to your Atlas identity...`)
-          const bind = await bindCesToAtlasUser(matchedByEmail.cesNumber)
+          setStatus(`Binding ${matchedByEmail.cesNumber} to your Heartlight identity...`)
+          const bind = await bindCesToHeartlightUser(matchedByEmail.cesNumber)
           if (!bind.success) {
             console.warn('[AuthCallback] bind-ces failed:', bind.error)
           }
-          atlasSignIn(me.user, matchedByEmail)
+          heartlightSignIn(me.user, matchedByEmail)
           navigate(returnTo)
           return
         }
@@ -72,7 +72,7 @@ export default function AuthCallback() {
     }
 
     completeSignIn()
-  }, [navigate, params, atlasSignIn, unified])
+  }, [navigate, params, heartlightSignIn, unified])
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4">

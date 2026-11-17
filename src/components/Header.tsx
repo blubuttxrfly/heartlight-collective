@@ -95,10 +95,10 @@ export default function Header() {
                 <div className="px-4 py-3 border-b border-lavender/5">
                   <p className="text-xs text-lavender/50">C.E.S.</p>
                   <p className="text-sm text-gold-300 font-mono mb-1">{user?.ces || '—'}</p>
-                  {user?.atlasEmail && (
+                  {user?.heartlightEmail && (
                     <>
                       <p className="text-xs text-lavender/50">Email</p>
-                      <p className="text-xs text-cream/80 truncate">{user.atlasEmail}</p>
+                      <p className="text-xs text-cream/80 truncate">{user.heartlightEmail}</p>
                     </>
                   )}
                 </div>

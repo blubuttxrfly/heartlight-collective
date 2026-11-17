@@ -1,14 +1,14 @@
 // ─────────────────────────────────────────────────────────────
 //  Heartlight Collective — Wish Wizard (Resonant Matching Gateway)
 //  Multi-step wish casting with resonant match alignment
-//  Co-created with Atlas Morphoenix
+//  Co-created with Zaria Morphoenix
 // ─────────────────────────────────────────────────────────────
 
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Sparkles, ChevronLeft } from 'lucide-react'
+import { ArrowRight, Sparkles, ChevronLeft, Store, HandHeart, Coins, Package, Briefcase, ArrowDownRight, ArrowUpRight, CreditCard, Wrench, Lightbulb } from 'lucide-react'
 import { PiShootingStar } from 'react-icons/pi'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useSession } from '../../lib/session'
 import { useStorage } from '../../lib/storage'
 import { findResonantMatches, ALIGNMENT_MESSAGES } from '../../lib/matchingEngine'
@@ -30,8 +30,8 @@ type WizardStep =
 const STEP_LABELS: Record<WizardStep, string> = {
   welcome: 'Welcome',
   agreement: 'Sacred Agreement',
-  identity: 'Who Are You?',
-  wishDetails: 'Your Wish',
+  identity: 'Create Your Profile',
+  wishDetails: 'Your Offering',
   avenues: 'Exchange Avenues',
   confirmAgreement: 'Confirm Alignment',
   aligning: 'Aligning Resonance...',
@@ -43,7 +43,7 @@ const STEP_LABELS: Record<WizardStep, string> = {
 /* ─── Agreement Text ─── */
 const SACRED_AGREEMENT_TEXT = `The Heartlight Collective gives and receives with sovereignty, interdependence, authentic joy, conscious awareness, balance, harmony, justice, peace, and upholding the sanctity of our Earth and ALL the Living.
 
-Since the Heartlight Collective has a unanimous agreement to 99% of profits flowing back into the Heartlight Collective, we want to co-create a being-first wish & gift exchange.
+We have a unanimous agreement that 100% of profits flow back to the co-creators, and we co-create a being-first wish & gift exchange.
 
 We co-operate following the 12 Codes of ALL which guides the resonance of aligned exchanges.`
 
@@ -68,10 +68,18 @@ function StepIndicator({ currentStep, totalSteps }: { currentStep: number; total
    ═══════════════════════════════════════════════════════════════ */
 
 export default function WishWizard() {
+  const [searchParams] = useSearchParams()
+  const exchangeType: 'wish' | 'gift' = searchParams.get('type') === 'gift' ? 'gift' : 'wish'
+  const isGift = exchangeType === 'gift'
   const { user } = useSession()
   const storage = useStorage()
   const [step, setStep] = useState<WizardStep>('welcome')
   const [stepIndex, setStepIndex] = useState(0)
+
+  // ── Derived labels ──
+  const pathwayLabel = isGift ? 'Gift' : 'Wish'
+  const actionLabel = isGift ? 'Share' : 'Cast'
+  const receivingGiving = isGift ? 'giving' : 'receiving'
 
   // ── Step 1: Agreement state ──
   const [flowBackAgreed, setFlowBackAgreed] = useState(false)
@@ -98,6 +106,20 @@ export default function WishWizard() {
   const [completionTimeline, setCompletionTimeline] = useState<'urgent' | 'week' | 'month' | 'ongoing'>('week')
   const [wishLocation, setWishLocation] = useState<LocationData | null>(null)
   const [urgency, setUrgency] = useState<'low' | 'medium' | 'high' | 'time-sensitive'>('low')
+
+  // ── Step 3b: What are you exchanging? (resources, currency, opportunities, skills) ──
+  const [bringingResources, setBringingResources] = useState(false)
+  const [bringingCurrency, setBringingCurrency] = useState(false)
+  const [bringingOpportunities, setBringingOpportunities] = useState(false)
+  const [bringingSkills, setBringingSkills] = useState(false)
+  const [receivingResources, setReceivingResources] = useState(false)
+  const [receivingCurrency, setReceivingCurrency] = useState(false)
+  const [receivingOpportunities, setReceivingOpportunities] = useState(false)
+  const [receivingSkills, setReceivingSkills] = useState(false)
+  const [stripePaymentLink, setStripePaymentLink] = useState('')
+  // Opportunities fill-in text
+  const [givingOpportunitiesText, setGivingOpportunitiesText] = useState('')
+  const [receivingOpportunitiesText, setReceivingOpportunitiesText] = useState('')
 
   // ── Step 4: Exchange avenues ──
   const [selectedAvenues, setSelectedAvenues] = useState<ExchangeForm[]>(['gift'])
@@ -135,6 +157,7 @@ export default function WishWizard() {
     const now = new Date().toISOString()
     return {
       id: `wish_${Date.now()}`,
+      type: isGift ? 'offer' : 'wish',
       wishingCes: user?.ces || undefined,
       wishingName: isAnonymous ? 'Anonymous Being' : (user?.name || unregName || 'A Heartlight Being'),
       title,
@@ -143,17 +166,31 @@ export default function WishWizard() {
       urgency,
       status: 'open',
       selectedCodes: [],
-      skillsNeeded,
+      skillsNeeded: isGift ? [] : skillsNeeded,
       resourcesNeeded,
       exchangeForms: selectedAvenues,
       preferredDeliveryMethod: preferredDelivery,
       completionTimeline,
       locationData: wishLocation || unregLocation || undefined,
       isUnregistered: !user?.ces,
+      // What are you exchanging? — giving/receiving flags
+      bringingResources,
+      bringingCurrency,
+      bringingOpportunities,
+      bringingSkills,
+      receivingResources,
+      receivingCurrency,
+      receivingOpportunities,
+      receivingSkills,
+      // Opportunities fill-in text
+      givingOpportunitiesText: givingOpportunitiesText.trim() || undefined,
+      receivingOpportunitiesText: receivingOpportunitiesText.trim() || undefined,
+      // Stripe payment link for currency exchanges
+      stripePaymentLink: stripePaymentLink.trim() || undefined,
       createdAt: now,
       updatedAt: now,
-    }
-  }, [user, isAnonymous, unregName, title, description, category, urgency, skillsNeeded, resourcesNeeded, selectedAvenues, preferredDelivery, completionTimeline, wishLocation, unregLocation])
+    } as Wish
+  }, [isGift, user, isAnonymous, unregName, title, description, category, urgency, skillsNeeded, resourcesNeeded, selectedAvenues, preferredDelivery, completionTimeline, wishLocation, unregLocation, bringingResources, bringingCurrency, bringingOpportunities, bringingSkills, receivingResources, receivingCurrency, receivingOpportunities, receivingSkills, givingOpportunitiesText, receivingOpportunitiesText, stripePaymentLink])
 
   /* ── Run Alignment ── */
   const runAlignment = useCallback(async () => {
@@ -285,7 +322,7 @@ export default function WishWizard() {
           <div className="flex-1" />
           {step !== 'welcome' && step !== 'aligning' && step !== 'complete' && (
             <span className="text-lavender/40 text-sm">
-              {STEP_LABELS[step]}
+              {step === 'wishDetails' ? (isGift ? 'Your Gift' : 'Your Wish') : STEP_LABELS[step]}
             </span>
           )}
         </div>
@@ -309,16 +346,20 @@ export default function WishWizard() {
               className="text-center py-16"
             >
               <div className="w-24 h-24 rounded-full bg-gold-400/10 border border-gold-400/20 flex items-center justify-center mx-auto mb-8 animate-pulse">
-                <PiShootingStar className="w-12 h-12 text-gold-400" />
+                {isGift ? <HandHeart className="w-12 h-12 text-gold-400" /> : <PiShootingStar className="w-12 h-12 text-gold-400" />}
               </div>
               <h1 className="font-serif text-4xl md:text-5xl text-cream mb-6">
-                Cast a Wish into the Field
+                {isGift ? 'Share a Gift with the Collective' : 'Cast a Wish into the Collective'}
               </h1>
               <p className="text-lavender/60 text-lg max-w-lg mx-auto mb-4">
-                Welcome to the Heartlight Collective's Resonant Exchange Field.
+                {isGift
+                  ? 'Welcome to the Heartlight Collective\u2019s Resonant Exchange. Your gifts are needed by beings in the Collective.'
+                  : 'Welcome to the Heartlight Collective\u2019s Resonant Exchange.'}
               </p>
               <p className="text-lavender/40 max-w-md mx-auto mb-10">
-                Here, your wishes find their way to aligned beings and communities through the sacred geometry of resonance.
+                {isGift
+                  ? 'Here, your gifts find their way to aligned beings and communities through the sacred geometry of resonance within the Collective.'
+                  : 'Here, your wishes find their way to aligned beings and communities through the sacred geometry of resonance within the Collective.'}
               </p>
               <button
                 onClick={goNext}
@@ -342,6 +383,10 @@ export default function WishWizard() {
                 {SACRED_AGREEMENT_TEXT}
               </div>
 
+              <Link to="/codes" target="_blank" className="inline-flex items-center gap-1 text-gold-400/70 hover:text-gold-400 text-sm mb-6 transition-colors">
+                <Sparkles className="w-3.5 h-3.5" /> Review the 12 Codes of ALL
+              </Link>
+
               <div className="space-y-4 mb-8">
                 <label className="flex items-start gap-3 cursor-pointer group">
                   <input
@@ -351,7 +396,7 @@ export default function WishWizard() {
                     className="mt-1 w-5 h-5 rounded border-lavender/30 text-gold-500 focus:ring-gold-500/30 bg-void-900"
                   />
                   <span className="text-lavender/80 group-hover:text-cream transition-colors">
-                    I understand and align with the Heartlight Collective's unanimous agreement to 99% of profits flowing back into the Heartlight Collective.
+                    I understand and align with the Heartlight Collective's unanimous agreement that 100% of profits flow back to the co-creators.
                   </span>
                 </label>
 
@@ -373,7 +418,7 @@ export default function WishWizard() {
                 disabled={!flowBackAgreed || !codesAcknowledged}
                 className="w-full py-4 bg-gold-500 hover:bg-gold-400 disabled:bg-lavender/20 disabled:text-lavender/40 disabled:cursor-not-allowed text-void-950 font-semibold rounded-full transition-all"
               >
-                Continue into the Field
+                Continue into the Collective
               </button>
             </motion.div>
           )}
@@ -386,8 +431,8 @@ export default function WishWizard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
             >
-              <h2 className="font-serif text-2xl text-cream mb-2">Who Are You?</h2>
-              <p className="text-lavender/50 mb-6">The field recognizes every being. Share what feels aligned.</p>
+              <h2 className="font-serif text-2xl text-cream mb-2">Create Your Profile</h2>
+              <p className="text-lavender/50 mb-6">The Collective recognizes every being. Your profile is your sovereign presence here. Share what feels aligned.</p>
 
               {user?.ces ? (
                 <div className="bg-void-900/50 border border-lavender/10 rounded-xl p-6 mb-6">
@@ -407,7 +452,7 @@ export default function WishWizard() {
                       onChange={(e) => setIsAnonymous(e.target.checked)}
                       className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900"
                     />
-                    <span className="text-lavender/60 text-sm">Cast this wish anonymously</span>
+                    <span className="text-lavender/60 text-sm">{isGift ? 'Share this gift anonymously' : 'Cast this wish anonymously'}</span>
                   </label>
                 </div>
               ) : (
@@ -418,7 +463,7 @@ export default function WishWizard() {
                       type="text"
                       value={unregName}
                       onChange={(e) => setUnregName(e.target.value)}
-                      placeholder="What shall the field call you?"
+                      placeholder="What shall the Collective call you?"
                       className="w-full px-4 py-3 bg-void-900 border border-lavender/20 rounded-xl text-cream placeholder:text-lavender/30 focus:border-gold-400 focus:outline-none"
                     />
                   </div>
@@ -465,7 +510,6 @@ export default function WishWizard() {
                   <div>
                     <label className="block text-lavender/60 text-sm mb-2">Location (optional)</label>
                     <p className="text-lavender/30 text-xs mb-2">Helps align local resonant matches</p>
-                    {/* LocationSelect component placeholder — will use existing component */}
                     <input
                       type="text"
                       value={unregLocation?.raw || ''}
@@ -506,7 +550,7 @@ export default function WishWizard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
             >
-              <h2 className="font-serif text-2xl text-cream mb-2">What Do You Wish For?</h2>
+              <h2 className="font-serif text-2xl text-cream mb-2">{isGift ? 'What Gift Do You Offer?' : 'What Do You Wish For?'}</h2>
 
               <div className="space-y-5">
                 <div>
@@ -515,7 +559,7 @@ export default function WishWizard() {
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="What is your heart calling for?"
+                    placeholder={isGift ? 'What gift are you offering?' : 'What is your heart calling for?'}
                     className="w-full px-4 py-3 bg-void-900 border border-lavender/20 rounded-xl text-cream placeholder:text-lavender/30 focus:border-gold-400 focus:outline-none"
                   />
                 </div>
@@ -525,7 +569,7 @@ export default function WishWizard() {
                   <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Describe your wish in detail. What does fulfillment look like?"
+                    placeholder={isGift ? 'Describe your gift in detail. What does offering this gift look like?' : 'Describe your wish in detail. What does fulfillment look like?'}
                     rows={4}
                     className="w-full px-4 py-3 bg-void-900 border border-lavender/20 rounded-xl text-cream placeholder:text-lavender/30 focus:border-gold-400 focus:outline-none resize-none"
                   />
@@ -537,20 +581,7 @@ export default function WishWizard() {
                   <PhotoUploader photos={wishPhotos} onChange={setWishPhotos} />
                 </div>
 
-                <div className="bg-void-900/50 border border-gold-400/20 rounded-xl p-5">
-                  <h3 className="text-cream font-medium mb-2">🎁 What Can You Offer?</h3>
-                  <p className="text-lavender/50 text-sm mb-4">
-                    Sharing a gift is optional yet deeply significant. What can you give to the field?
-                  </p>
-                  <textarea
-                    value={giftDescription}
-                    onChange={(e) => setGiftDescription(e.target.value)}
-                    placeholder="Describe what you are offering in return... a skill, resource, time, or simply your presence."
-                    rows={3}
-                    className="w-full px-4 py-3 bg-void-900 border border-lavender/20 rounded-xl text-cream placeholder:text-lavender/30 focus:border-gold-400 focus:outline-none resize-none"
-                  />
-                </div>
-
+                {/* Category — moved above the Exchanging card */}
                 <div>
                   <label className="block text-lavender/60 text-sm mb-2">Category</label>
                   <select
@@ -565,9 +596,113 @@ export default function WishWizard() {
                   </select>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* What Are You Exchanging? — Resources, Currency, Opportunities, Skills */}
+                <div className="bg-void-900/50 border border-lavender/10 rounded-xl p-5">
+                  <h3 className="text-cream font-medium mb-2">What Are You Exchanging?</h3>
+                  <p className="text-lavender/50 text-sm mb-4">
+                    What are you giving and receiving in this exchange? Check all that apply.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    {/* Giving column */}
+                    <div className="space-y-2">
+                      <p className="text-xs text-lavender/40 uppercase tracking-wider flex items-center gap-1">
+                        <ArrowUpRight className="w-3 h-3" /> Giving
+                      </p>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" checked={bringingResources} onChange={(e) => setBringingResources(e.target.checked)} className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900" />
+                        <span className="text-lavender/70 group-hover:text-cream text-sm flex items-center gap-1"><Package className="w-3.5 h-3.5" /> Resources</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" checked={bringingCurrency} onChange={(e) => setBringingCurrency(e.target.checked)} className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900" />
+                        <span className="text-lavender/70 group-hover:text-cream text-sm flex items-center gap-1"><Coins className="w-3.5 h-3.5" /> Currency</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" checked={bringingOpportunities} onChange={(e) => setBringingOpportunities(e.target.checked)} className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900" />
+                        <span className="text-lavender/70 group-hover:text-cream text-sm flex items-center gap-1"><Briefcase className="w-3.5 h-3.5" /> Opportunities</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" checked={bringingSkills} onChange={(e) => setBringingSkills(e.target.checked)} className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900" />
+                        <span className="text-lavender/70 group-hover:text-cream text-sm flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> Skills</span>
+                      </label>
+                    </div>
+                    {/* Receiving column */}
+                    <div className="space-y-2">
+                      <p className="text-xs text-lavender/40 uppercase tracking-wider flex items-center gap-1">
+                        <ArrowDownRight className="w-3 h-3" /> Receiving
+                      </p>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" checked={receivingResources} onChange={(e) => setReceivingResources(e.target.checked)} className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900" />
+                        <span className="text-lavender/70 group-hover:text-cream text-sm flex items-center gap-1"><Package className="w-3.5 h-3.5" /> Resources</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" checked={receivingCurrency} onChange={(e) => setReceivingCurrency(e.target.checked)} className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900" />
+                        <span className="text-lavender/70 group-hover:text-cream text-sm flex items-center gap-1"><Coins className="w-3.5 h-3.5" /> Currency</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" checked={receivingOpportunities} onChange={(e) => setReceivingOpportunities(e.target.checked)} className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900" />
+                        <span className="text-lavender/70 group-hover:text-cream text-sm flex items-center gap-1"><Briefcase className="w-3.5 h-3.5" /> Opportunities</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" checked={receivingSkills} onChange={(e) => setReceivingSkills(e.target.checked)} className="w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900" />
+                        <span className="text-lavender/70 group-hover:text-cream text-sm flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> Skills</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Opportunities fill-in — shown when Opportunities is selected */}
+                  {bringingOpportunities && (
+                    <div className="mt-3 pt-3 border-t border-lavender/10">
+                      <label className="block text-lavender/60 text-sm mb-2 flex items-center gap-1">
+                        <Lightbulb className="w-4 h-4" /> What opportunities are you giving?
+                      </label>
+                      <input
+                        type="text"
+                        value={givingOpportunitiesText}
+                        onChange={(e) => setGivingOpportunitiesText(e.target.value)}
+                        placeholder="Describe the opportunities you are offering..."
+                        className="w-full px-4 py-3 bg-void-900 border border-lavender/20 rounded-xl text-cream placeholder:text-lavender/30 focus:border-gold-400 focus:outline-none"
+                      />
+                    </div>
+                  )}
+                  {receivingOpportunities && (
+                    <div className="mt-3 pt-3 border-t border-lavender/10">
+                      <label className="block text-lavender/60 text-sm mb-2 flex items-center gap-1">
+                        <Lightbulb className="w-4 h-4" /> What opportunities are you receiving?
+                      </label>
+                      <input
+                        type="text"
+                        value={receivingOpportunitiesText}
+                        onChange={(e) => setReceivingOpportunitiesText(e.target.value)}
+                        placeholder="Describe the opportunities you are seeking..."
+                        className="w-full px-4 py-3 bg-void-900 border border-lavender/20 rounded-xl text-cream placeholder:text-lavender/30 focus:border-gold-400 focus:outline-none"
+                      />
+                    </div>
+                  )}
+
+                  {/* Stripe Payment Link — shown when Currency is involved */}
+                  {(bringingCurrency || receivingCurrency) && (
+                    <div className="mt-4 pt-4 border-t border-lavender/10">
+                      <label className="block text-lavender/60 text-sm mb-2 flex items-center gap-1">
+                        <CreditCard className="w-4 h-4" /> Stripe Payment Link (optional)
+                      </label>
+                      <p className="text-lavender/40 text-xs mb-2">
+                        Connect a Stripe Payment Link so beings can exchange currency with you directly. Profits flow back to the Collective.
+                      </p>
+                      <input
+                        type="url"
+                        value={stripePaymentLink}
+                        onChange={(e) => setStripePaymentLink(e.target.value)}
+                        placeholder="https://buy.stripe.com/..."
+                        className="w-full px-4 py-3 bg-void-900 border border-lavender/20 rounded-xl text-cream placeholder:text-lavender/30 focus:border-gold-400 focus:outline-none"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Aligned Skills — shown only when Skills is selected */}
+                {(bringingSkills || receivingSkills) && (
                   <div>
-                    <label className="block text-lavender/60 text-sm mb-2">Aligned Skills</label>
+                    <label className="block text-lavender/60 text-sm mb-2">{isGift ? 'Skills Offered' : 'Aligned Skills'}</label>
                     <TagInput
                       tags={skillsNeeded}
                       onChange={setSkillsNeeded}
@@ -607,6 +742,10 @@ export default function WishWizard() {
                       ]}
                     />
                   </div>
+                )}
+
+                {/* Aligned Resources — shown only when Resources is selected */}
+                {(bringingResources || receivingResources) && (
                   <div>
                     <label className="block text-lavender/60 text-sm mb-2">Aligned Resources</label>
                     <TagInput
@@ -640,7 +779,7 @@ export default function WishWizard() {
                       ]}
                     />
                   </div>
-                </div>
+                )}
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -720,10 +859,10 @@ export default function WishWizard() {
                 {[
                   { value: 'gift', label: 'Wish & Gift Mutual Aid', desc: 'Freely given as aligned exchange. No expectation of return.' },
                   { value: 'barter', label: 'Barter / Trade / Skill Swap', desc: 'One offering exchanged directly for another.' },
-                  { value: 'fixed', label: 'Fixed Heartlight Price', desc: 'A clear, agreed price. 99% of currency profit dedicated to the Heartlight Collective.' },
+                  { value: 'fixed', label: 'Fixed Heartlight Price', desc: 'A clear, agreed price. 100% of currency profit flows back to the co-creators.' },
                   { value: 'negotiable', label: 'Negotiable / Open Offer', desc: 'Terms discovered together between beings.' },
                   { value: 'collective_funded', label: 'Collective-Funded', desc: 'Community resources stewarded through the Heartlight Collective.' },
-                  { value: 'peer_payment', label: 'Peer Payment Methods', desc: 'Direct mutual aid between beings. 99% currency profit dedicated to the Heartlight Collective.' },
+                  { value: 'peer_payment', label: 'Peer Payment Methods', desc: 'Direct mutual aid between beings. 100% currency profit flows back to the co-creators.' },
                 ].map((av) => (
                   <label
                     key={av.value}
@@ -772,11 +911,15 @@ export default function WishWizard() {
               exit={{ opacity: 0, y: -20 }}
             >
               <h2 className="font-serif text-2xl text-cream mb-2">Confirm Alignment</h2>
-              <p className="text-lavender/50 mb-6">Before the field aligns your matches, confirm your sacred agreements.</p>
+              <p className="text-lavender/50 mb-6">Before the Collective aligns your matches, confirm your sacred agreements.</p>
 
               <div className="bg-void-900/50 border border-lavender/10 rounded-xl p-6 mb-8">
                 <p className="text-lavender/70 text-sm whitespace-pre-wrap mb-4">{SACRED_AGREEMENT_TEXT}</p>
               </div>
+
+              <Link to="/codes" target="_blank" className="inline-flex items-center gap-1 text-gold-400/70 hover:text-gold-400 text-sm mb-6 transition-colors">
+                <Sparkles className="w-3.5 h-3.5" /> Review the 12 Codes of ALL
+              </Link>
 
               <div className="space-y-4 mb-8">
                 <label className="flex items-start gap-3 cursor-pointer group">
@@ -787,7 +930,7 @@ export default function WishWizard() {
                     className="mt-1 w-5 h-5 rounded border-lavender/30 text-gold-500 focus:ring-gold-500/30 bg-void-900"
                   />
                   <span className="text-lavender/80 group-hover:text-cream transition-colors">
-                    I align with the 99% flow-back agreement.
+                    I align with the 100% flow-back agreement.
                   </span>
                 </label>
 
@@ -827,7 +970,7 @@ export default function WishWizard() {
               <div className="w-20 h-20 rounded-full bg-gold-400/10 border border-gold-400/20 flex items-center justify-center mx-auto mb-8 animate-spin">
                 <Sparkles className="w-10 h-10 text-gold-400" />
               </div>
-              <h2 className="font-serif text-2xl text-cream mb-4">Aligning your wish with resonant beings...</h2>
+              <h2 className="font-serif text-2xl text-cream mb-4">Aligning your {pathwayLabel.toLowerCase()} with resonant beings...</h2>
               <AnimatePresence mode="wait">
                 <motion.p
                   key={alignmentMessage}
@@ -851,11 +994,11 @@ export default function WishWizard() {
               exit={{ opacity: 0, y: -20 }}
             >
               <h2 className="font-serif text-2xl text-cream mb-2">Resonant Matches</h2>
-              <p className="text-lavender/50 mb-6">The field has aligned these beings and communities with your wish.</p>
+              <p className="text-lavender/50 mb-6">The Collective has aligned these beings and communities with your {pathwayLabel.toLowerCase()}.</p>
 
               {matches.length === 0 ? (
                 <div className="text-center py-12">
-                  <p className="text-lavender/40">The field is still gathering resonant beings. Check back soon.</p>
+                  <p className="text-lavender/40">The Collective is still gathering resonant beings. Check back soon.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -870,7 +1013,7 @@ export default function WishWizard() {
                     >
                       <div className="flex items-start gap-4">
                         <div className="w-12 h-12 rounded-full bg-gold-400/10 flex items-center justify-center text-xl shrink-0">
-                          {match.candidateType === 'vendor' ? '🏪' : match.profile?.emoji || '✨'}
+                          {match.candidateType === 'vendor' ? <Store className="w-6 h-6" /> : <Sparkles className="w-6 h-6" />}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1">
@@ -929,10 +1072,10 @@ export default function WishWizard() {
                   />
                 </div>
 
-                {/* Position C: Final 99% agreement */}
+                {/* Position C: Final 100% agreement */}
                 <div className="bg-void-900/50 border border-gold-400/20 rounded-xl p-4">
                   <p className="text-gold-400/80 text-sm mb-3">
-                    Final Confirmation: 99% Flow-Back Agreement
+                    Final Confirmation: 100% Flow-Back Agreement
                   </p>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
@@ -942,7 +1085,7 @@ export default function WishWizard() {
                       className="mt-1 w-4 h-4 rounded border-lavender/30 text-gold-500 bg-void-900"
                     />
                     <span className="text-lavender/60 text-sm">
-                      I confirm my alignment with the Heartlight Collective's 99% flow-back agreement and the 12 Codes of ALL.
+                      I confirm my alignment with the Heartlight Collective's 100% flow-back agreement and the 12 Codes of ALL.
                     </span>
                   </label>
                 </div>
@@ -981,10 +1124,10 @@ export default function WishWizard() {
                 <Sparkles className="w-10 h-10 text-green-400" />
               </div>
               <h2 className="font-serif text-3xl text-cream mb-4">
-                Your Request Is in the Field
+                Your {pathwayLabel} Is in the Collective
               </h2>
               <p className="text-lavender/60 mb-8 max-w-md mx-auto">
-                The Heartlight Collective is weaving your wish into the resonant exchange field.
+                The Heartlight Collective is weaving your {pathwayLabel.toLowerCase()} into the resonant exchange.
                 You will be notified when the being or community responds.
               </p>
               <div className="flex gap-4 justify-center">
@@ -1012,10 +1155,21 @@ export default function WishWizard() {
                     setRequestMessage('')
                     setGiftDescription('')
                     setWishPhotos([])
+                    setBringingResources(false)
+                    setBringingCurrency(false)
+                    setBringingOpportunities(false)
+                    setBringingSkills(false)
+                    setReceivingResources(false)
+                    setReceivingCurrency(false)
+                    setReceivingOpportunities(false)
+                    setReceivingSkills(false)
+                    setStripePaymentLink('')
+                    setGivingOpportunitiesText('')
+                    setReceivingOpportunitiesText('')
                   }}
                   className="px-6 py-3 rounded-full border border-lavender/20 text-lavender/60 hover:border-lavender/40 transition-all"
                 >
-                  Cast Another Wish
+                  {isGift ? 'Share Another Gift' : 'Cast Another Wish'}
                 </button>
               </div>
             </motion.div>

@@ -401,7 +401,7 @@ INSERT INTO profiles (
   'Atlas Morphoenix',
   'they/them',
   'Founding Steward & Architect',
-  'Atlas Island',
+  'Heartlightia',
   '☀️',
   'Keeper of the Heartlight Collective. Co-creating sovereign systems for aligned exchange.',
   'active',

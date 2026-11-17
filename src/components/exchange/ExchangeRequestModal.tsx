@@ -685,7 +685,7 @@ export function ExchangeRequestModal({
                     />
                   </div>
                   <p className="text-[10px] text-lavender/30 mt-1">
-                    99% of monetary profits auto-dedicate to the Heartlight Collective.
+                    100% of monetary profits flow back to the co-creators.
                   </p>
                 </div>
 

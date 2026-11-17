@@ -3,7 +3,18 @@
 //  Generates deep links / web URLs for Venmo, Cash App, Zelle, Chime, Stripe
 // ─────────────────────────────────────────────────────────────
 
+import type React from 'react';
 import type { PaymentMethodConfig, PaymentMethodType } from '../types/ces';
+import { CreditCard, Wallet, Banknote, Send, Coins, Heart, Sparkles } from 'lucide-react';
+
+export const PAYMENT_ICONS: Record<PaymentMethodType, React.ComponentType<{ className?: string }>> = {
+  venmo: Send,
+  cashapp: Wallet,
+  chime: Banknote,
+  zelle: Coins,
+  stripe: CreditCard,
+  collective: Heart,
+};
 
 export function getPaymentUrl(method: PaymentMethodConfig, amountCents?: number): string | null {
   if (!method.enabled) return null;
@@ -70,18 +81,23 @@ export function formatPaymentLabel(method: PaymentMethodConfig): string {
 export function paymentTypeIcon(method: PaymentMethodType): string {
   switch (method) {
     case 'venmo':
-      return '💙';
+      return 'Venmo';
     case 'cashapp':
-      return '💚';
+      return 'CashApp';
     case 'chime':
-      return '💜';
+      return 'Chime';
     case 'zelle':
-      return '💛';
+      return 'Zelle';
     case 'stripe':
-      return '💳';
+      return 'Stripe';
     case 'collective':
-      return '🤲';
+      return 'Collective';
     default:
-      return '💫';
+      return 'Other';
   }
+}
+
+/** Get the lucide icon component for a payment method type */
+export function getPaymentIcon(type: PaymentMethodType): React.ComponentType<{ className?: string }> {
+  return PAYMENT_ICONS[type] || Sparkles;
 }

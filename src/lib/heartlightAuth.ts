@@ -1,28 +1,28 @@
 // ─────────────────────────────────────────────────────────────
-//  Heartlight Collective — Atlas Island Shared Auth Client
-//  Talks to https://auth.atlasisland.co with credentials included
-//  Co-created with Atlas Morphoenix
+//  Heartlight Collective — Heartlightia Shared Auth Client
+//  Talks to https://auth.heartlightia.com with credentials included
+//  Co-created with Zaria Morphoenix
 // ─────────────────────────────────────────────────────────────
 
-const AUTH_BASE_URL = import.meta.env.VITE_AUTH_BASE_URL || 'https://auth.atlasisland.co'
+const AUTH_BASE_URL = import.meta.env.VITE_AUTH_BASE_URL || 'https://auth.heartlightia.com'
 
-export interface AtlasUser {
+export interface HeartlightUser {
   id: string
   email: string
   name?: string
   cesProfileId?: string
 }
 
-export interface AtlasSession {
+export interface HeartlightSession {
   id: string
   createdAt: string
   expiresAt: string
 }
 
-export interface AtlasMeResponse {
+export interface HeartlightMeResponse {
   success: boolean
-  user?: AtlasUser
-  session?: AtlasSession
+  user?: HeartlightUser
+  session?: HeartlightSession
   error?: string
 }
 
@@ -32,7 +32,7 @@ export interface MagicLinkResponse {
   error?: string
 }
 
-export class AtlasAuthError extends Error {
+export class HeartlightAuthError extends Error {
   status: number
   constructor(message: string, status = 0) {
     super(message)
@@ -63,7 +63,7 @@ async function authRequest<T>(path: string, options?: RequestInit): Promise<T> {
       typeof data === 'object' && data && 'error' in data
         ? String((data as { error?: string }).error)
         : `${res.status} ${res.statusText}`
-    throw new AtlasAuthError(message, res.status)
+    throw new HeartlightAuthError(message, res.status)
   }
 
   return data as T
@@ -77,13 +77,13 @@ export async function requestMagicLink(email: string, returnTo?: string): Promis
   })
 }
 
-/** Fetch the currently signed-in Atlas user using the shared session cookie */
-export async function fetchAtlasMe(): Promise<AtlasMeResponse> {
+/** Fetch the currently signed-in Heartlight user using the shared session cookie */
+export async function fetchHeartlightMe(): Promise<HeartlightMeResponse> {
   return authRequest('/api/user/me')
 }
 
-/** Bind a C.E.S. profile to the currently signed-in Atlas user */
-export async function bindCesToAtlasUser(cesProfileId: string): Promise<AtlasMeResponse> {
+/** Bind a C.E.S. profile to the currently signed-in Heartlight user */
+export async function bindCesToHeartlightUser(cesProfileId: string): Promise<HeartlightMeResponse> {
   return authRequest('/api/user/bind-ces', {
     method: 'PATCH',
     body: JSON.stringify({ cesProfileId }),
@@ -91,11 +91,11 @@ export async function bindCesToAtlasUser(cesProfileId: string): Promise<AtlasMeR
 }
 
 /** Refresh the shared session cookie (extends expiry) */
-export async function refreshAtlasSession(): Promise<AtlasMeResponse> {
+export async function refreshHeartlightSession(): Promise<HeartlightMeResponse> {
   return authRequest('/api/session/refresh', { method: 'POST' })
 }
 
 /** Sign out from the shared auth service and clear the cookie */
-export async function signOutAtlas(): Promise<{ success: boolean; message?: string }> {
+export async function signOutHeartlight(): Promise<{ success: boolean; message?: string }> {
   return authRequest('/api/auth/sign-out', { method: 'POST' })
 }

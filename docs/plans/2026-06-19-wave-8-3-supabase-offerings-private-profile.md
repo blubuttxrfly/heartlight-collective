@@ -26,7 +26,7 @@ Every offering in the **Wish & Gift Exchange** — whether shared by an individu
 - The form builds a `wish` object and writes it to `localStorage` key `hlw_wishes`.
 - It then calls `syncWish(wish)`, which tries to upsert into Supabase table `wishes`.
 - **Critical wiring gaps:**
-  - `postedByCes` is hard-coded to `'local_user'` and `postedByName` to `'Atlas Island Being'`.
+  - `postedByCes` is hard-coded to `'local_user'` and `postedByName` to `'Heartlight Being'`.
   - The row mapper `wishToRow` reads `anyWish.postedByCes`, `anyWish.postedByName`, `anyWish.exchangeAvenue`, `anyWish.locationData`, `anyWish.resources`, `anyWish.roles`, `anyWish.timeCommitment`, `anyWish.isContinualOffering`, `anyWish.exchangePolicy`, and `anyWish.urgency`.
   - Many of those fields are **not sent** in the current `PostWish.tsx` wish object, and several columns in the database migration (`wave_7_5_exchange_entities.sql`) do not exist — e.g., `urgency`, `resources`, `roles`, `location_data`, `exchange_policy`, `time_commitment`, `is_continual_offering`, `exchange_avenue`.
 - **Result:** `syncWish` will either fail with a column-not-found error, or silently drop data because the row mapper never maps it.
@@ -196,7 +196,7 @@ const wish = {
   isContinualOffering: wishType === 'offer' ? isContinualOffering : false,
   status: 'open',
   postedByCes: user?.ces || 'local_user',
-  postedByName: user?.name || 'Atlas Island Being',
+  postedByName: user?.name || 'Heartlight Being',
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
 };
@@ -234,7 +234,7 @@ export function wishToRow(w: Wish): Record<string, unknown> {
     title: w.title,
     description: w.description,
     author_ces: anyWish.postedByCes || anyWish.authorCes || anyWish.wishingCes || 'unknown',
-    author_name: anyWish.postedByName || anyWish.authorName || anyWish.wishingName || 'Atlas Island Being',
+    author_name: anyWish.postedByName || anyWish.authorName || anyWish.wishingName || 'Heartlight Being',
     scope: anyWish.scope || 'universal',
     category: w.category || null,
     tags: anyWish.skills?.length ? anyWish.skills : [],

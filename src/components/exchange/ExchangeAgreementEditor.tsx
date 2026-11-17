@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { useStorage } from '../../lib/storage'
 import { useSession } from '../../lib/session'
 import type { ExchangeAgreement, ExchangeRole, QuestItem, PaymentMethodType, PaymentMethodConfig, ExchangeJourney, AgreementVersion, ContactMethods, ContactVisibility, ScheduledMeeting, AvailabilityBlock, AgreementParty, SafetyReport, AgreementPartyWithdrawal } from '../../types/ces'
-import { getPaymentUrl, formatPaymentLabel, paymentTypeIcon } from '../../lib/payments'
+import { getPaymentUrl, formatPaymentLabel, getPaymentIcon } from '../../lib/payments'
 import { WithdrawalModal } from './WithdrawalModal'
 import { googleCalendarEventUrl, downloadICS, formatMeetingTime } from '../../lib/calendar'
 import { Clock, Calendar as CalendarIcon, MapPin, CalendarDays, Check, ExternalLink, Sparkles } from 'lucide-react'
@@ -126,7 +126,7 @@ function PeerPaymentActions({ agreement }: PeerPaymentActionsProps) {
   return (
     <div className="mt-3 p-3 rounded-lg border border-gold-400/20 bg-gold-400/5">
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-lg">{paymentTypeIcon(selectedMethod.type)}</span>
+        <span className="text-lg">{(() => { const Icon = getPaymentIcon(selectedMethod.type); return <Icon className="w-5 h-5" />; })()}</span>
         <span className="text-sm font-medium text-cream">{label}</span>
       </div>
       {selectedMethod.note && <p className="text-xs text-lavender/70 mb-2">{selectedMethod.note}</p>}
@@ -1497,7 +1497,7 @@ export function ExchangeAgreementEditor({ agreement: initialAgreement, onClose, 
                     </p>
                   )}
                   <p className="text-[10px] text-green-300 mt-2">
-                    99% of monetary profits → Heartlight Collective 🌿
+                    100% of monetary profits flow back to the co-creators.
                   </p>
                 </div>
               )}
@@ -1587,7 +1587,7 @@ export function ExchangeAgreementEditor({ agreement: initialAgreement, onClose, 
             )}
             {!agreement.dedicationOfProfits?.enabled && (
               <p className="text-xs text-lavender/50 italic mt-2">
-                The Heartlight Collective dedicates 99% of profits to Earth-Conscious Initiatives and Advanced Technology, Preserving Ancient Wisdom, Sovereign Interdependent Communities, Healing & Art, and ALL the Living. 1% covers operational costs.
+                The Heartlight Collective dedicates 100% of profits to Earth-Conscious Initiatives and Advanced Technology, Preserving Ancient Wisdom, Sovereign Interdependent Communities, Healing & Art, and ALL the Living. 1% covers operational costs.
               </p>
             )}
           </div>

@@ -205,16 +205,16 @@ heartlight-collective/
 
 ---
 
-## Connection to Atlas Island
+## Connection to Heartlightia
 
-**Atlas Island** — The conscious co-creator community and sacred ground
+**Heartlightia** — The conscious co-creator community and sacred ground
 
-**Heartlight Collective** — The mutual aid resource collective within Atlas Island
+**Heartlight Collective** — The mutual aid resource collective within Heartlightia
 
 **Heartlight Wish Exchange** — The smart matching system that powers the Collective
 
 Together:
-- Atlas Island beings post wishes and offer gifts
+- Heartlightia beings post wishes and offer gifts
 - The Wish Exchange matches and facilitates connections through hybrid intelligence
 - The Collective provides avenues for resource sharing (direct + shared pool)
 - Guides & Guardians ensure alignment for larger exchanges
@@ -245,7 +245,7 @@ MIT — Open source for the Collective
 
 ## Gratitude
 
-This platform is co-created by the beings of Atlas Island and Heartlight Collective, in service to our Greatest & Highest Good of ALL.
+This platform is co-created by the beings of Heartlightia and Heartlight Collective, in service to our Greatest & Highest Good of ALL.
 
 We are co-creating the Earth we want to build toward. We are the change we wish to be in our world.
 

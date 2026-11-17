@@ -76,7 +76,7 @@ async function POST(request: Request) {
       id: wishId,
       title,
       author_ces: author_ces || 'unknown',
-      author_name: rest.author_name || 'Atlas Island Being',
+      author_name: rest.author_name || 'Heartlight Being',
       type: rest.type || 'wish',
       status: rest.status || 'open',
       scope: rest.scope || 'universal',

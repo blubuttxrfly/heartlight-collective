@@ -49,7 +49,7 @@ function CreateStorefrontModal({ onClose, onCreate }: { onClose: () => void; onC
   const { user } = useSession();
   const { findProfileByCES } = useStorage();
   const myCes = user?.ces || null;
-  const myName = (myCes ? findProfileByCES(myCes)?.name : undefined) || user?.name || 'Atlas Island Being';
+  const myName = (myCes ? findProfileByCES(myCes)?.name : undefined) || user?.name || 'Heartlight Being';
 
   const updatePayment = (type: string, key: string, value: unknown) => {
     setPaymentConfig(prev =>

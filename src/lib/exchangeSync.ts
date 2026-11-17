@@ -517,7 +517,7 @@ export function wishToRow(w: Wish): Record<string, unknown> {
     title: w.title,
     description: w.description,
     author_ces: anyWish.postedByCes || anyWish.authorCes || anyWish.wishingCes || 'unknown',
-    author_name: anyWish.postedByName || anyWish.authorName || anyWish.wishingName || 'Atlas Island Being',
+    author_name: anyWish.postedByName || anyWish.authorName || anyWish.wishingName || 'Heartlight Being',
     scope: anyWish.scope || 'universal',
     category: w.category || null,
     tags: anyWish.skills?.length ? anyWish.skills : [],
@@ -554,7 +554,7 @@ export function rowToWish(row: any): Wish {
   return {
     id: String(row.id),
     wishingCes: String(row.author_ces || 'unknown'),
-    wishingName: String(row.author_name || 'Atlas Island Being'),
+    wishingName: String(row.author_name || 'Heartlight Being'),
     title: String(row.title),
     description: String(row.description || ''),
     category: row.category ? String(row.category) : ('' as Wish['category']),
@@ -568,7 +568,7 @@ export function rowToWish(row: any): Wish {
     // Extended fields used by PostWish / Exchange pages
     type: String(row.type || 'wish'),
     postedByCes: String(row.author_ces || 'unknown'),
-    postedByName: String(row.author_name || 'Atlas Island Being'),
+    postedByName: String(row.author_name || 'Heartlight Being'),
     scope: String(row.scope || 'universal'),
     skills: row.tags || [],
     resources: row.resources || [],

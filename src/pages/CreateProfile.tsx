@@ -11,7 +11,7 @@ import { SiSignal } from 'react-icons/si';
 import { useUnifiedStorage } from '../hooks/useUnifiedStorage'
 import { useStorage } from '../lib/storage'
 import { generateCESNumberValue } from '../lib/ces'
-import { fetchAtlasMe, bindCesToAtlasUser, requestMagicLink } from '../lib/atlasAuth'
+import { fetchHeartlightMe, bindCesToHeartlightUser, requestMagicLink } from '../lib/heartlightAuth'
 import CreatorTagSelector from '../components/CreatorTagSelector'
 import LocationSelect from '../components/LocationSelect';
 import type { CreatorRecord, ContactMethods, ContactVisibility, PortfolioItem, LocationData } from '../types/ces';
@@ -271,17 +271,17 @@ export default function CreateProfile() {
       console.log('[CreateProfile] Profile creation completed');
       setSubmitted(true);
 
-      // Try to bind this C.E.S. to the Atlas identity
+      // Try to bind this C.E.S. to the Heartlight identity
       if (normalizedEmail) {
         try {
-          const me = await fetchAtlasMe()
-          if (me.success && me.user?.email) {
-            const bind = await bindCesToAtlasUser(ces)
+          const me = await fetchHeartlightMe()
+          if (me.success && me.user) {
+            const bind = await bindCesToHeartlightUser(ces)
             if (bind.success) {
               setBindStatus('bound')
             } else {
               setBindStatus('error')
-              setBindError(bind.error || 'Could not bind C.E.S. to Atlas identity.')
+              setBindError(bind.error || 'Could not bind C.E.S. to Heartlight identity.')
             }
           } else {
             setBindStatus('prompt')
@@ -384,7 +384,7 @@ export default function CreateProfile() {
                 className="w-full px-4 py-2.5 rounded-xl bg-void-800/60 border border-lavender/10 text-cream placeholder:text-lavender/30 focus:border-gold-400/40 focus:outline-none transition-colors"
               />
               <p className="text-xs text-lavender/40 mt-1">
-                Optional but highly encouraged. Used for cross-device, cross-subdomain sign-in through Atlas Island.
+                Optional but highly encouraged. Used for cross-device, cross-subdomain sign-in through Heartlightia.
               </p>
             </div>
           </div>
@@ -405,7 +405,7 @@ export default function CreateProfile() {
             <div className="flex items-start gap-2">
               <Megaphone className="w-3.5 h-3.5 text-lavender/40 mt-0.5" />
               <span className="text-sm text-lavender/70">
-                Receive Heartlight Collective & Atlas Island broadcasts and updates
+                Receive Heartlight Collective & Heartlightia broadcasts and updates
               </span>
             </div>
           </label>
@@ -852,7 +852,7 @@ export default function CreateProfile() {
           {bindStatus === 'bound' && (
             <div className="mb-6 p-4 rounded-xl border border-green-400/20 bg-green-400/5 text-sm text-green-300">
               <Check className="w-4 h-4 inline mr-1" />
-              Your C.E.S. is securely linked to your Atlas Island email for cross-device sign-in.
+              Your C.E.S. is securely linked to your Heartlightia email for cross-device sign-in.
             </div>
           )}
 
@@ -896,7 +896,7 @@ export default function CreateProfile() {
           {bindStatus === 'sent' && (
             <div className="mb-6 p-4 rounded-xl border border-green-400/20 bg-green-400/5 text-sm text-green-300">
               <Check className="w-4 h-4 inline mr-1" />
-              Check your email for the Atlas Island magic link to complete the binding.
+              Check your email for the Heartlightia magic link to complete the binding.
             </div>
           )}
 

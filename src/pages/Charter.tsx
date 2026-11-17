@@ -48,7 +48,7 @@ const flowSteps = [
   {
     step: '4. Agree & Dedicate',
     title: 'Enter an Exchange Agreement',
-    body: 'The request becomes a living Exchange Agreement. Consent, privacy, scope, hybrid payment, and meeting details are confirmed. When a monetary component is present, 99% of profits auto-dedicates to the Heartlight Collective destinations for Earth, homes, and ALL the Living.',
+    body: 'The request becomes a living Exchange Agreement. Consent, privacy, scope, hybrid payment, and meeting details are confirmed. When a monetary component is present, 100% of profits flow back to the co-creators.',
     icon: FileText,
   },
   {
@@ -190,7 +190,7 @@ export default function Charter() {
           <div className="relative z-10">
             <p className="font-serif italic text-lg text-green-300 leading-relaxed mb-6 max-w-2xl mx-auto text-center">
               The Heartlight Collective is a unanimous agreement dedication to directing{' '}
-              <span className="text-green-400 font-medium">99% of all profits</span> back to our Earth, homes,
+              <span className="text-green-400 font-medium">100% of all profits</span> back to our Earth, homes,
               sovereign interdependent communities, and ALL the Living.
             </p>
             <p className="text-sm text-lavender/70 leading-relaxed mb-6 max-w-2xl mx-auto text-center">
@@ -208,7 +208,7 @@ export default function Charter() {
               ))}
             </div>
             <p className="text-xs text-lavender/40 text-center">
-              1% covers operational costs. 99% returns to Earth and community. This is our living agreement, honored by every Co-Creator in the Heartlight Exchange.
+              1% covers operational costs. 100% returns to Earth and community. This is our living agreement, honored by every Co-Creator in the Heartlight Exchange.
             </p>
           </div>
         </div>

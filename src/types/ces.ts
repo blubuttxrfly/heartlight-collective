@@ -168,7 +168,7 @@ export interface CreatorRecord {
   // NEW — Hide this profile from the public Directory and individual Exchange listings (Wave 8.3)
   isPrivate?: boolean;
 
-  // NEW — Consent to receive Heartlight Collective + Atlas Island broadcasts and updates
+  // NEW — Consent to receive Heartlight Collective + Heartlightia broadcasts and updates
   broadcastOptIn?: boolean;
 
   // NEW — Secure symmetric interconnections with other C.E.S. accounts (Wave 9)
@@ -837,6 +837,20 @@ export interface Wish {
   isContinualOffering?: boolean;
   /** Track each claim for continual offerings */
   claims?: { claimedByCes: string; claimedByName: string; claimedAt: string }[];
+  // What are you exchanging? — giving/receiving flags
+  bringingResources?: boolean;
+  bringingCurrency?: boolean;
+  bringingOpportunities?: boolean;
+  bringingSkills?: boolean;
+  receivingResources?: boolean;
+  receivingCurrency?: boolean;
+  receivingOpportunities?: boolean;
+  receivingSkills?: boolean;
+  // Opportunities fill-in text
+  givingOpportunitiesText?: string;
+  receivingOpportunitiesText?: string;
+  // Stripe payment link for currency exchanges
+  stripePaymentLink?: string;
 }
 
 // ═══════════════════════════════════════════════════════════════

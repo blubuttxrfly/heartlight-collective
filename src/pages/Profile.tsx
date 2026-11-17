@@ -7,7 +7,7 @@ import { SiSignal } from 'react-icons/si'
 import { getContactUrl } from '../lib/constants'
 import { useState, useEffect } from 'react'
 import { fetchProfileByCes } from '../lib/profileApi'
-import { getPaymentUrl, formatPaymentLabel, paymentTypeIcon } from '../lib/payments'
+import { getPaymentUrl, formatPaymentLabel, getPaymentIcon } from '../lib/payments'
 import { getRayAstrologyForSign } from '../lib/astrology'
 import type { CreatorRecord } from '../types/ces'
 
@@ -290,7 +290,7 @@ export default function Profile() {
                         if (!url) e.preventDefault()
                       }}
                     >
-                      <span className="text-sm">{paymentTypeIcon(method.type)}</span>
+                      <span className="text-sm">{(() => { const Icon = getPaymentIcon(method.type); return <Icon className="w-4 h-4" />; })()}</span>
                       <span className="text-sm">{label}</span>
                     </a>
                   )

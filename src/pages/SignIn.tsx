@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, KeyRound, AlertTriangle, CheckCircle2, Mail } from 'lucide-react'
 import { useSession } from '../lib/session'
 import { useUnifiedStorage } from '../hooks/useUnifiedStorage'
-import { requestMagicLink } from '../lib/atlasAuth'
+import { requestMagicLink } from '../lib/heartlightAuth'
 
 export default function SignIn() {
   const navigate = useNavigate()
@@ -140,7 +140,7 @@ export default function SignIn() {
             <CheckCircle2 className="w-12 h-12 text-green-400 mx-auto mb-3" />
             <p className="text-lg text-cream mb-1">Sacred Doorway Sent</p>
             <p className="text-sm text-lavender/50">
-              Check your email for the Atlas Island magic link. It expires in 15 minutes.
+              Check your email for the Heartlightia magic link. It expires in 15 minutes.
             </p>
             <button
               onClick={() => { setMagicSent(false); setEmail('') }}
@@ -180,7 +180,7 @@ export default function SignIn() {
                   />
                 </div>
                 <p className="text-[10px] text-lavender/30 mt-1">
-                  The magic link works across all Atlas Island subdomains and devices.
+                  The magic link works across all Heartlightia subdomains and devices.
                 </p>
               </div>
             ) : (

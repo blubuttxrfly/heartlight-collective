@@ -1,17 +1,17 @@
 // ─────────────────────────────────────────────────────────────
-//  Heartlight Collective — Sovereign Session (Atlas-first)
-//  Source of truth: Atlas Island shared session cookie (cross-device)
+//  Heartlight Collective — Sovereign Session (Heartlight-first)
+//  Source of truth: Heartlightia shared session cookie (cross-device)
 //  Local cache: localStorage for instant UI + cross-tab sync
-//  Co-created with Atlas Morphoenix
+//  Co-created with Zaria Morphoenix
 // ─────────────────────────────────────────────────────────────
 
 import { useState, useEffect, useCallback } from 'react'
 import type { CreatorRecord } from '../types/ces'
-import { fetchAtlasMe, signOutAtlas, type AtlasUser } from './atlasAuth'
+import { fetchHeartlightMe, signOutHeartlight, type HeartlightUser } from './heartlightAuth'
 
-const SESSION_KEY = 'hlc_session_v2' // cache of Atlas-bound identity
+const SESSION_KEY = 'hlc_session_v2' // cache of Heartlight-bound identity
 
-/* ═══ Unified User ─ local cache of Atlas identity ═══ */
+/* ═══ Unified User ─ local cache of Heartlight identity ═══ */
 export interface HLCUser {
   ces: string                    // 9-digit C.E.S.
   name: string
@@ -19,9 +19,9 @@ export interface HLCUser {
   photo?: string                 // Profile photo URL
   isSteward: boolean
   fromSupabase?: boolean          // legacy field, kept for compat
-  atlasEmail?: string             // bound Atlas Island email identity
-  atlasSessionActive?: boolean    // true if shared session cookie is valid
-  atlasUserId?: string            // Atlas Island user id
+  heartlightEmail?: string        // bound Heartlightia email identity
+  heartlightSessionActive?: boolean // true if shared session cookie is valid
+  heartlightUserId?: string       // Heartlightia user id
   cesProfileId?: string           // id() of the C.E.S. record, if known
 }
 
@@ -62,17 +62,17 @@ function loadLocalProfileByCes(ces: string): CreatorRecord | null {
   return null
 }
 
-function profileToUser(profile: CreatorRecord, atlas?: AtlasUser): HLCUser {
+function profileToUser(profile: CreatorRecord, heartlight?: HeartlightUser): HLCUser {
   return {
     ces: profile.cesNumber || '',
     name: profile.name,
     emoji: profile.emoji || '✦',
     photo: profile.photo || undefined,
     isSteward: profile.stewardship === 'active',
-    atlasEmail: atlas?.email,
-    atlasUserId: atlas?.id,
-    cesProfileId: atlas?.cesProfileId || profile.id,
-    atlasSessionActive: Boolean(atlas?.email),
+    heartlightEmail: heartlight?.email,
+    heartlightUserId: heartlight?.id,
+    cesProfileId: heartlight?.cesProfileId || profile.id,
+    heartlightSessionActive: Boolean(heartlight?.email),
   }
 }
 
@@ -83,7 +83,7 @@ export function useSession() {
     console.log('[useSession] Initial cache:', saved)
     return saved
   })
-  const [atlasChecked, setAtlasChecked] = useState(false)
+  const [heartlightChecked, setHeartlightChecked] = useState(false)
 
   /* ── Apply a resolved user to state + cache + other tabs ── */
   const applyUser = useCallback((u: HLCUser | null) => {
@@ -101,33 +101,33 @@ export function useSession() {
     applyUser(u)
   }, [applyUser])
 
-  /* ── Atlas-first sign in / hydration ── */
-  const atlasSignIn = useCallback((atlasUser: AtlasUser, profile?: CreatorRecord | null) => {
-    console.log('[useSession] atlasSignIn:', atlasUser.email, 'cesProfileId:', atlasUser.cesProfileId)
+  /* ── Heartlight-first sign in / hydration ── */
+  const heartlightSignIn = useCallback((heartlightUser: HeartlightUser, profile?: CreatorRecord | null) => {
+    console.log('[useSession] heartlightSignIn:', heartlightUser.email, 'cesProfileId:', heartlightUser.cesProfileId)
     let resolvedProfile = profile
-    if (!resolvedProfile && atlasUser.cesProfileId) {
-      resolvedProfile = loadLocalProfileByCes(atlasUser.cesProfileId)
+    if (!resolvedProfile && heartlightUser.cesProfileId) {
+      resolvedProfile = loadLocalProfileByCes(heartlightUser.cesProfileId)
     }
-    if (!resolvedProfile && atlasUser.cesProfileId) {
-      // We know the Atlas user is bound to a C.E.S. id, but no local profile exists.
+    if (!resolvedProfile && heartlightUser.cesProfileId) {
+      // We know the Heartlight user is bound to a C.E.S. id, but no local profile exists.
       // Create a minimal sovereign identity so the UI can still show "signed in".
       resolvedProfile = {
-        id: atlasUser.cesProfileId,
-        cesNumber: atlasUser.cesProfileId,
-        name: atlasUser.name || 'Atlas Being',
+        id: heartlightUser.cesProfileId,
+        cesNumber: heartlightUser.cesProfileId,
+        name: heartlightUser.name || 'Heartlight Being',
         emoji: '✦',
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       } as CreatorRecord
     }
-    const u = resolvedProfile ? profileToUser(resolvedProfile, atlasUser) : {
+    const u = resolvedProfile ? profileToUser(resolvedProfile, heartlightUser) : {
       ces: '',
-      name: atlasUser.name || 'Atlas Being',
+      name: heartlightUser.name || 'Heartlight Being',
       emoji: '✦',
       isSteward: false,
-      atlasEmail: atlasUser.email,
-      atlasUserId: atlasUser.id,
-      atlasSessionActive: true,
+      heartlightEmail: heartlightUser.email,
+      heartlightUserId: heartlightUser.id,
+      heartlightSessionActive: true,
     }
     applyUser(u)
   }, [applyUser])
@@ -136,38 +136,38 @@ export function useSession() {
   const signOut = useCallback(async () => {
     console.log('[useSession] signOut called')
     try {
-      await signOutAtlas()
+      await signOutHeartlight()
     } catch (err) {
-      console.warn('[useSession] Atlas sign-out failed:', err)
+      console.warn('[useSession] Heartlight sign-out failed:', err)
     }
     applyUser(null)
   }, [applyUser])
 
-  /* ── Atlas-first session resolution on mount ── */
+  /* ── Heartlight-first session resolution on mount ── */
   useEffect(() => {
     let mounted = true
-    fetchAtlasMe()
+    fetchHeartlightMe()
       .then((me) => {
         if (!mounted) return
         if (me.success && me.user) {
-          // Atlas says we are signed in. Prefer Atlas identity over stale local cache.
-          atlasSignIn(me.user, null)
+          // Heartlight says we are signed in. Prefer Heartlight identity over stale local cache.
+          heartlightSignIn(me.user, null)
         } else {
-          // No Atlas session. Keep local cache as-is (legacy CES sign-in).
+          // No Heartlight session. Keep local cache as-is (legacy CES sign-in).
           setUser((prev) => {
             if (!prev) return prev
-            return { ...prev, atlasSessionActive: false }
+            return { ...prev, heartlightSessionActive: false }
           })
         }
-        setAtlasChecked(true)
+        setHeartlightChecked(true)
       })
       .catch((err) => {
         if (!mounted) return
-        console.warn('[useSession] Atlas session check failed:', err)
-        setAtlasChecked(true)
+        console.warn('[useSession] Heartlight session check failed:', err)
+        setHeartlightChecked(true)
       })
     return () => { mounted = false }
-  }, [atlasSignIn])
+  }, [heartlightSignIn])
 
   /* ── Refresh (for external changes / other tabs) ── */
   const refresh = useCallback(() => {
@@ -188,9 +188,9 @@ export function useSession() {
   return {
     user,
     signedIn: Boolean(user),
-    atlasChecked,
+    heartlightChecked,
     signIn,
-    atlasSignIn,
+    heartlightSignIn,
     signOut,
     refresh,
   }

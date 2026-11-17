@@ -31,6 +31,22 @@ import {
   HandHeart,
   Hourglass,
   Circle,
+  Sunrise,
+  Sparkle,
+  CircleSlash,
+  Repeat,
+  Leaf,
+  Shield,
+  Sun,
+  Moon,
+  MapPin,
+  Music,
+  CheckCircle,
+  Compass,
+  SunMedium,
+  Trophy,
+  Sprout,
+  Undo2,
 } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useStorage } from '../lib/storage.tsx'
@@ -276,7 +292,7 @@ const MOCK_JOURNEYS: ExchangeJourney[] = [
     id: 'journey_02',
     agreementId: 'agreement_02',
     title: 'Website Design for Sanctuary Portals',
-    description: 'Co-creating a sacred digital space for Atlas Island event coordination and community gathering.',
+    description: 'Co-creating a sacred digital space for Heartlightia event coordination and community gathering.',
     wishingCes: '111111111',
     wishingName: 'Atlas Morphoenix',
     coCreatorCes: '333333333',
@@ -338,7 +354,7 @@ const MOCK_JOURNEYS: ExchangeJourney[] = [
       id: 'mq_j02',
       title: 'Design and build the Sanctuary Portals website',
       description:
-        'Create a warm, welcoming digital portal for Atlas Island event coordination. Include event listings, registration flow, and community gathering spaces.',
+        'Create a warm, welcoming digital portal for Heartlightia event coordination. Include event listings, registration flow, and community gathering spaces.',
       status: 'in_progress',
       createdAt: '2026-05-10T09:00:00Z',
     },
@@ -822,13 +838,13 @@ function QuestTracker({
       case 'completed':
         return (
           <span className="text-[10px] px-2 py-0.5 rounded-full border border-green-400/20 bg-green-400/10 text-green-300 inline-flex items-center gap-1">
-            Complete ✓
+            Complete <CheckCircle className="w-3 h-3" />
           </span>
         )
       case 'verification_pending':
         return (
           <span className="text-[10px] px-2 py-0.5 rounded-full border border-magenta-400/20 bg-magenta-400/10 text-magenta-300 inline-flex items-center gap-1">
-            Verification Pending 🔍
+            Verification Pending <Compass className="w-3 h-3" />
           </span>
         )
       case 'in_progress':
@@ -895,7 +911,7 @@ function QuestTracker({
               </span>
               {assignedNames.length > 0 ? (
                 <span className="text-[10px] px-2 py-0.5 rounded-full border border-lavender/10 text-lavender/50 bg-void-900/40">
-                  🧭 {assignedNames.join(', ')}
+                  <Compass className="w-3 h-3 inline" /> {assignedNames.join(', ')}
                 </span>
               ) : (
                 <span className="text-[10px] px-2 py-0.5 rounded-full border border-lavender/10 text-lavender/50 bg-void-900/40 inline-flex items-center gap-1">
@@ -904,7 +920,7 @@ function QuestTracker({
               )}
               {isMain && (
                 <span className="text-[10px] px-2 py-0.5 rounded-full border border-gold-400/20 text-gold-400/70 bg-gold-400/10">
-                  ☀ Main Quest
+                  <SunMedium className="w-3 h-3 inline" /> Main Quest
                 </span>
               )}
             </div>
@@ -912,7 +928,7 @@ function QuestTracker({
 
             {isVerificationPending && quest.completedByName && (
               <p className="text-[10px] text-lavender/40 mb-2">
-                Marked ready by {quest.completedByName} · {quest.completedAt ? timeAgo(quest.completedAt) : 'recently'} 🕊️
+                Marked ready by {quest.completedByName} · {quest.completedAt ? timeAgo(quest.completedAt) : 'recently'} <CheckCircle className="w-3 h-3 inline" />
               </p>
             )}
 
@@ -921,7 +937,7 @@ function QuestTracker({
                 onClick={() => handleMarkDone(quest)}
                 className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 hover:bg-gold-400/20 transition-all mb-2"
               >
-                <Check className="w-3 h-3" /> Complete ✨
+                <Check className="w-3 h-3" /> Complete <Sparkle className="w-3 h-3 inline" />
               </button>
             )}
 
@@ -932,7 +948,7 @@ function QuestTracker({
                     onClick={() => handleVerifyQuest(quest)}
                     className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-green-400/10 border border-green-400/30 text-green-300 hover:bg-green-400/20 transition-all"
                   >
-                    <CheckCircle2 className="w-3 h-3" /> Verify Completion 🌿
+                    <CheckCircle2 className="w-3 h-3" /> Verify Completion <Leaf className="w-3 h-3 inline" />
                   </button>
                 )}
                 {canReject && (
@@ -940,7 +956,7 @@ function QuestTracker({
                     onClick={() => handleRequestMoreWork(quest)}
                     className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-magenta-400/10 border border-magenta-400/30 text-magenta-300 hover:bg-magenta-400/20 transition-all"
                   >
-                    <AlertTriangle className="w-3 h-3" /> Request More Work 🌀
+                    <AlertTriangle className="w-3 h-3" /> Request More Work <Repeat className="w-3 h-3 inline" />
                   </button>
                 )}
               </div>
@@ -948,7 +964,7 @@ function QuestTracker({
 
             {isCompleted && quest.verifications && quest.verifications.length > 0 && (
               <div className="mt-2 space-y-1.5">
-                <p className="text-[10px] uppercase tracking-wider text-lavender/40">Verification History 🔮</p>
+                <p className="text-[10px] uppercase tracking-wider text-lavender/40">Verification History <ScrollText className="w-3 h-3 inline" /></p>
                 {quest.verifications.map((v) => (
                   <div
                     key={`${v.verifierCes}-${v.verifiedAt}`}
@@ -963,7 +979,7 @@ function QuestTracker({
                       <span className="text-[10px] text-lavender/40">{timeAgo(v.verifiedAt)}</span>
                     </div>
                     <span className="text-[10px] text-lavender/60">
-                      {v.status === 'approved' ? '✓ Verified' : '↩ Requested more work'}
+                      {v.status === 'approved' ? <><Check className="w-3 h-3 inline" /> Verified</> : <><Undo2 className="w-3 h-3 inline" /> Requested more work</>}
                     </span>
                   </div>
                 ))}
@@ -1357,7 +1373,7 @@ export default function Flow() {
                   {awaitingMyVerificationCount}
                 </div>
                 <div>
-                  <p className="text-sm text-cream font-medium">Quest{awaitingMyVerificationCount !== 1 ? 's' : ''} awaiting your verification 🌿</p>
+                  <p className="text-sm text-cream font-medium">Quest{awaitingMyVerificationCount !== 1 ? 's' : ''} awaiting your verification <Leaf className="w-3.5 h-3.5 inline" /></p>
                   <p className="text-xs text-lavender/50">Your co-creator marked these ready for completion. Review and verify when aligned.</p>
                 </div>
               </div>
@@ -1365,7 +1381,7 @@ export default function Flow() {
                 onClick={() => setView('quest-tracker')}
                 className="text-xs px-3 py-1.5 rounded-full border border-magenta-400/30 text-magenta-300 hover:bg-magenta-400/10 transition-all whitespace-nowrap"
               >
-                Open Quest Tracker ✨
+                Open Quest Tracker <Sparkle className="w-3.5 h-3.5 inline" />
               </button>
             </div>
           )}
@@ -1499,14 +1515,14 @@ export default function Flow() {
                         onClick={() => setSelectedAgreement(a)}
                         className="flex-1 min-w-[100px] py-2 rounded-lg border border-gold-400/20 text-gold-300 hover:bg-gold-400/10 transition-all text-xs"
                       >
-                        Open Agreement ✨
+                        Open Agreement <Sparkle className="w-3 h-3 inline" />
                       </button>
                       {(a.requesterCes === currentCes || a.providerCes === currentCes || a.parties?.some((p) => p.ces === currentCes)) && a.status !== 'withdrawn' && (
                         <button
                           onClick={() => setWithdrawingAgreement(a)}
                           className="py-2 px-3 rounded-lg border border-magenta-400/30 text-magenta-300 hover:bg-magenta-400/10 transition-all text-xs"
                         >
-                          Withdraw 🌙
+                          Withdraw <Moon className="w-3 h-3 inline" />
                         </button>
                       )}
                     </div>
@@ -1575,7 +1591,7 @@ export default function Flow() {
               <div className="flex items-center gap-3">
                 <ClipboardList className="w-5 h-5 text-gold-400" />
                 <div>
-                  <p className="text-sm font-medium text-cream">Quest Tracker Summary 🌟</p>
+                  <p className="text-sm font-medium text-cream">Quest Tracker Summary <Trophy className="w-3.5 h-3.5 inline" /></p>
                   <p className="text-xs text-lavender/50">
                     {totalCompletedQuests} quest{totalCompletedQuests !== 1 ? 's' : ''} completed across {journeys.length} journey{journeys.length !== 1 ? 's' : ''}
                   </p>
@@ -2025,7 +2041,7 @@ function CalendarPanel({
             </div>
 
             {allMeetings.length === 0 ? (
-              <p className="text-sm text-lavender/40 italic">No scheduled meetings yet. They will appear here once agreed upon in your exchanges. 🌙</p>
+              <p className="text-sm text-lavender/40 italic">No scheduled meetings yet. They will appear here once agreed upon in your exchanges. <Moon className="w-3.5 h-3.5 inline" /></p>
             ) : (
               <div className="space-y-3">
                 {(['proposed', 'confirmed', 'completed', 'rescheduled', 'cancelled'] as const).map((status) => {
@@ -2034,7 +2050,7 @@ function CalendarPanel({
                   return (
                     <div key={status}>
                       <p className="text-[10px] uppercase tracking-widest text-lavender/40 font-sans mb-2">
-                        {status} {status === 'proposed' ? '🌙' : status === 'confirmed' ? '☀' : status === 'completed' ? '✨' : status === 'rescheduled' ? '🌀' : '✕'}
+                        {status} {status === 'proposed' ? <Moon className="w-3 h-3 inline" /> : status === 'confirmed' ? <Sun className="w-3 h-3 inline" /> : status === 'completed' ? <Sparkle className="w-3 h-3 inline" /> : status === 'rescheduled' ? <Repeat className="w-3 h-3 inline" /> : <X className="w-3 h-3 inline" />}
                       </p>
                       <div className="space-y-2">
                         {group.map((m) => (
@@ -2046,8 +2062,8 @@ function CalendarPanel({
                               <span className="text-sm font-medium text-cream">{m.title}</span>
                               {meetingStatusBadge(m.status)}
                             </div>
-                            <p className="text-xs text-lavender/60 mb-1">{formatMeetingTime(m)} 🕯</p>
-                            {m.location && <p className="text-xs text-lavender/50 mb-1">📍 {m.location}</p>}
+                            <p className="text-xs text-lavender/60 mb-1">{formatMeetingTime(m)} <Music className="w-3 h-3 inline" /></p>
+                            {m.location && <p className="text-xs text-lavender/50 mb-1"><MapPin className="w-3 h-3 inline" /> {m.location}</p>}
                             <p className="text-xs text-lavender/50 mb-3">
                               with {m.otherName} · from {m.sourceTitle}
                             </p>
@@ -2122,7 +2138,7 @@ function CalendarPanel({
                     onChange={(e) => setForm({ ...form, allDay: e.target.checked })}
                     className="rounded border-lavender/20 bg-void-900/60 text-gold-400 focus:ring-gold-400/30"
                   />
-                  All day 🌅
+                  All day <Sunrise className="w-3.5 h-3.5 inline" />
                 </label>
               </div>
 
@@ -2166,8 +2182,8 @@ function CalendarPanel({
                     onChange={(e) => setForm({ ...form, type: e.target.value as AvailabilityBlock['type'] })}
                     className="w-full px-2.5 py-2 rounded-lg bg-void-900/60 border border-lavender/10 text-sm text-cream focus:border-gold-400/30 focus:outline-none"
                   >
-                    <option value="available">Available ✨</option>
-                    <option value="unavailable">Unavailable 🌑</option>
+                    <option value="available">Available <Sparkle className="w-3.5 h-3.5 inline" /></option>
+                    <option value="unavailable">Unavailable <CircleSlash className="w-3.5 h-3.5 inline" /></option>
                   </select>
                 </div>
               </div>
@@ -2180,7 +2196,7 @@ function CalendarPanel({
                     onChange={(e) => setForm({ ...form, recurring: e.target.checked })}
                     className="rounded border-lavender/20 bg-void-900/60 text-gold-400 focus:ring-gold-400/30"
                   />
-                  Recurring weekly 🌀
+                  Recurring weekly <Repeat className="w-3.5 h-3.5 inline" />
                 </label>
               </div>
 
@@ -2205,7 +2221,7 @@ function CalendarPanel({
 
             <div className="space-y-2">
               {calendar.availabilityBlocks.length === 0 ? (
-                <p className="text-sm text-lavender/40 italic">No availability blocks yet. Add your first so others can find time with you. 🌟</p>
+                <p className="text-sm text-lavender/40 italic">No availability blocks yet. Add your first so others can find time with you. <Sparkle className="w-3.5 h-3.5 inline" /></p>
               ) : (
                 calendar.availabilityBlocks.map((block) => (
                   <div
@@ -2218,7 +2234,7 @@ function CalendarPanel({
                   >
                   <div>
                     <p className="text-sm text-cream">
-                      {block.title || (block.type === 'available' ? 'Available' : 'Unavailable')} {block.type === 'available' ? '🌿' : '🛡️'}
+                      {block.title || (block.type === 'available' ? 'Available' : 'Unavailable')} {block.type === 'available' ? <Leaf className="w-3.5 h-3.5 inline" /> : <Shield className="w-3.5 h-3.5 inline" />}
                     </p>
                     <p className="text-xs text-lavender/60">
                       {block.date
@@ -2226,7 +2242,7 @@ function CalendarPanel({
                         : `Every ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][block.dayOfWeek ?? 0]}`}
                       {' · '}
                       {block.allDay
-                        ? 'All day 🌅'
+                        ? 'All day <Sunrise className="w-3.5 h-3.5 inline" />'
                         : `${block.startTime} – ${block.endTime} (${block.timeZone})`}
                       {block.recurring && ' · Recurring'}
                     </p>
@@ -2278,7 +2294,7 @@ function meetingStatusBadge(status: ScheduledMeeting['status']) {
   const { class: cls, label } = map[status]
   return (
     <span className={`text-[10px] px-2 py-0.5 rounded-full border ${cls}`}>
-      {label} {status === 'proposed' ? '🌙' : status === 'confirmed' ? '☀' : status === 'completed' ? '✨' : status === 'rescheduled' ? '🌀' : '✕'}
+      {label} {status === 'proposed' ? <Moon className="w-3 h-3 inline" /> : status === 'confirmed' ? <Sun className="w-3 h-3 inline" /> : status === 'completed' ? <Sparkle className="w-3 h-3 inline" /> : status === 'rescheduled' ? <Repeat className="w-3 h-3 inline" /> : <X className="w-3 h-3 inline" />}
     </span>
   )
 }
@@ -2513,9 +2529,9 @@ function JourneyDetailPanel({
       <div className="mb-4">
         <h2 className="font-serif text-xl text-cream mb-1">{journey.title}</h2>
         <div className="flex items-center gap-3 text-xs text-lavender/50">
-          <span>🌱 {journey.wishingName}</span>
+          <span><Sprout className="w-3.5 h-3.5 inline" /> {journey.wishingName}</span>
           <ChevronRight className="w-3 h-3" />
-          <span>✨ {journey.coCreatorName}</span>
+          <span><Sparkle className="w-3.5 h-3.5 inline" /> {journey.coCreatorName}</span>
         </div>
       </div>
 

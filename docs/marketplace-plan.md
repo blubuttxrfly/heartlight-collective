@@ -27,7 +27,7 @@ This plan creates a **unified marketplace** where every co-creator can:
 2. **Consent Is Non-Negotiable** — Every exchange is an invitation. Either party may decline for any reason. Consent is enthusiastic, informed, and revocable.
 3. **Aligned Over Forced** — The Collective flows funds toward aligned exchanges, not extraction. No one "pulls" from the Collective — aligned exchanges flow *through* it.
 4. **Transparency** — All payment methods, terms, and collective flows are visible and auditable.
-5. **Essentials Are Assured** — ALL co-creators of Atlas Island and beings of the Heartlight Collective have assurance of their life essentials through aligned exchanges, wish fulfillments, grants, and scholarships.
+5. **Essentials Are Assured** — ALL co-creators of Heartlightia and beings of the Heartlight Collective have assurance of their life essentials through aligned exchanges, wish fulfillments, grants, and scholarships.
 6. **Documentation Is Sacred** — The journey of co-creation is as important as the outcome. Notes, reflections, and Code awareness are encouraged and held in trust.
 
 ---

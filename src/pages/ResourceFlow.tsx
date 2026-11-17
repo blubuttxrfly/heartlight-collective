@@ -21,7 +21,7 @@ import {
 import { useStorage } from '../lib/storage';
 import { useSession } from '../lib/session';
 import type { ExchangeAgreement, Wish, VendorRecord, PaymentMethodConfig } from '../types/ces';
-import { getPaymentUrl, formatPaymentLabel, paymentTypeIcon } from '../lib/payments';
+import { getPaymentUrl, formatPaymentLabel, getPaymentIcon } from '../lib/payments';
 
 export default function ResourceFlow() {
   const { ces } = useParams<{ ces: string }>();
@@ -154,7 +154,7 @@ export default function ResourceFlow() {
               return (
                 <div key={idx} className="p-3 rounded-lg border border-lavender/10 bg-void-900/40 flex flex-col gap-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{paymentTypeIcon(method.type)}</span>
+                    <span className="text-lg">{(() => { const Icon = getPaymentIcon(method.type); return <Icon className="w-5 h-5" />; })()}</span>
                     <span className="font-medium text-cream">{formatPaymentLabel(method)}</span>
                   </div>
                   {method.note && <p className="text-xs text-lavender/60">{method.note}</p>}

@@ -41,10 +41,10 @@ const URGENCY_LEVELS = [
 const AVENUES: { value: ExchangeForm; label: string; desc: string }[] = [
   { value: 'gift', label: 'Wish & Gift Mutual Aid', desc: 'Freely given as aligned exchange. No expectation of return.' },
   { value: 'barter', label: 'Barter / Trade / Skill Swap', desc: 'One offering exchanged directly for another, agreed in scope by both beings.' },
-  { value: 'fixed', label: 'Fixed Heartlight Price', desc: 'A clear, agreed price in sovereign exchange. 99% of currency profit is dedicated to the Heartlight Collective.' },
+  { value: 'fixed', label: 'Fixed Heartlight Price', desc: 'A clear, agreed price in sovereign exchange. 100% of currency profit flows back to the co-creators.' },
   { value: 'negotiable', label: 'Negotiable / Open Offer', desc: 'Terms discovered together between beings, including hybrid payment + service exchange.' },
   { value: 'collective_funded', label: 'Collective-Funded / Open Collective', desc: 'Community resources stewarded through the Heartlight Collective for our Greatest & Highest Good.' },
-  { value: 'peer_payment', label: 'Peer Payment Methods', desc: 'Direct mutual aid between beings (Venmo, Cash App, Zelle, Chime, Stripe). 99% currency profit dedicated to the Heartlight Collective.' }
+  { value: 'peer_payment', label: 'Peer Payment Methods', desc: 'Direct mutual aid between beings (Venmo, Cash App, Zelle, Chime, Stripe). 100% currency profit flows back to the co-creators.' }
 ]
 
 const RESOURCES = [
@@ -128,7 +128,7 @@ export default function PostWish() {
       isContinualOffering: wishType === 'offer' ? isContinualOffering : false,
       status: 'open',
       postedByCes: user?.ces || 'local_user',
-      postedByName: user?.name || 'Atlas Island Being',
+      postedByName: user?.name || 'Heartlight Being',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
@@ -164,10 +164,10 @@ export default function PostWish() {
           <Sparkles className="w-10 h-10 text-green-400" />
         </div>
         <h2 className="font-serif text-3xl text-cream mb-4">
-          Your {labelText} Is Now in the Field
+          Your {labelText} Is Now in the Collective
         </h2>
         <p className="text-lavender/60 mb-8 max-w-md mx-auto">
-          The Heartlight Exchange is matching your {labelText.toLowerCase()} 
+          The Heartlight Exchange is matching your {labelText.toLowerCase()}
           with resonant beings. You will receive a notification when someone feels called to connect.
         </p>
         <div className="flex gap-4 justify-center">
@@ -210,7 +210,7 @@ export default function PostWish() {
         <p className="text-lavender/50">
           {wishType === 'wish' 
             ? 'What do you need? The Exchange will match you with resonant co-creators.'
-            : 'What do you offer? Your gifts are needed by beings in the field.'}
+            : 'What do you offer? Your gifts are needed by beings in the Collective.'}
         </p>
       </div>
 

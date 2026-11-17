@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Search, Sparkles, Heart, MapPin, Clock, ChevronRight, X, Repeat, Store, Tag, Globe, Navigation, Filter, ChevronDown, ChevronLeft, ChevronRight as ChevronRightIcon } from 'lucide-react';
+import { Search, Sparkles, Heart, MapPin, Clock, ChevronRight, X, Repeat, Store, Tag, Globe, Navigation, Filter, ChevronDown, ChevronLeft, ChevronRight as ChevronRightIcon, Code, Palette, PenTool, Leaf, Star, Music, Theater, HandHeart, Infinity, Package, Coins, Gift } from 'lucide-react';
 import { PiShootingStar } from 'react-icons/pi'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSession } from '../../lib/session'
@@ -74,21 +74,21 @@ function buildVendorOfferings(vendors: VendorRecord[]) {
   return offerings
 }
 
-const CATEGORY_EMOJIS = {
-  'Tech & Development': '💻',
-  'Creative & Design': '🎨',
-  'Writing & Content': '✍️',
-  'Healing & Wellness': '🌿',
-  'Astrology & Guidance': '⭐',
-  'Music & Sound': '🎵',
-  'Events & Facilitation': '🎭',
-  'Mutual Aid': '🤝',
-  'Climate Action': '🌍',
-  'Co-Creation Partnership': '♾️',
-  'Resources': '📦',
-  'Funds': '💰',
-  'Space & Place': '🏠',
-  'Other': '✨'
+const CATEGORY_ICONS = {
+  'Tech & Development': Code,
+  'Creative & Design': Palette,
+  'Writing & Content': PenTool,
+  'Healing & Wellness': Leaf,
+  'Astrology & Guidance': Star,
+  'Music & Sound': Music,
+  'Events & Facilitation': Theater,
+  'Mutual Aid': HandHeart,
+  'Climate Action': Globe,
+  'Co-Creation Partnership': Infinity,
+  'Resources': Package,
+  'Funds': Coins,
+  'Space & Place': Store,
+  'Other': Sparkles
 }
 
 const URGENCY_CONFIG = {
@@ -581,7 +581,7 @@ export default function ExchangeDiscovery({ typeFilter }: ExchangeDiscoveryProps
                               : 'border-lavender/10 text-lavender/50 hover:border-lavender/30'
                           }`}
                         >
-                          {CATEGORY_EMOJIS[cat] || '✨'} {cat}
+                          {(() => { const Icon = CATEGORY_ICONS[cat] || Sparkles; return <Icon className="w-3.5 h-3.5 inline mr-1" />; })()} {cat}
                         </button>
                       ))}
                     </div>
@@ -625,7 +625,7 @@ export default function ExchangeDiscovery({ typeFilter }: ExchangeDiscoveryProps
         </div>
 
         <p className="text-xs text-lavender/40">
-          {filtered.length} {filtered.length === 1 ? 'being' : 'beings'} in the exchange field
+          {filtered.length} {filtered.length === 1 ? 'being' : 'beings'} in the exchange
         </p>
       </div>
       {isLoadingWishes ? (
@@ -635,7 +635,7 @@ export default function ExchangeDiscovery({ typeFilter }: ExchangeDiscoveryProps
           className="text-center py-16"
         >
           <Sparkles className="w-12 h-12 text-lavender/30 mx-auto mb-4 animate-pulse" />
-          <h2 className="font-serif text-2xl text-cream mb-3">Tuning into the Exchange Field</h2>
+          <h2 className="font-serif text-2xl text-cream mb-3">Tuning into the Exchange</h2>
           <p className="text-lavender/60">Gathering wishes, gifts, and offerings from across the Collective…</p>
         </motion.div>
       ) : filtered.length === 0 ? (
@@ -645,9 +645,9 @@ export default function ExchangeDiscovery({ typeFilter }: ExchangeDiscoveryProps
           className="text-center py-16"
         >
           <Sparkles className="w-12 h-12 text-lavender/30 mx-auto mb-4" />
-          <h2 className="font-serif text-2xl text-cream mb-3">The Field is Still Dreaming</h2>
+          <h2 className="font-serif text-2xl text-cream mb-3">The Exchange is Still Dreaming</h2>
           <p className="text-lavender/60 mb-2">
-            The Heartlight Collective is young, and the exchange field is just beginning to bloom.
+            The Heartlight Collective is young, and the exchange is just beginning to bloom.
           </p>
           <p className="text-lavender/60 mb-6">
             Be the first to plant a wish, offer a gift, or open a Vendor Shop.
@@ -687,7 +687,7 @@ export default function ExchangeDiscovery({ typeFilter }: ExchangeDiscoveryProps
                       ? 'bg-blue-400/10 text-blue-300'
                       : 'bg-gold-400/10 text-gold-300'
                   }`}>
-                    {wish.type === 'wish' ? '💫 Wish' : wish.type === 'offering' ? '🏪 Offering' : '🎁 Gift'}
+                    {wish.type === 'wish' ? <><Sparkles className="w-3 h-3 inline mr-0.5" /> Wish</> : wish.type === 'offering' ? <><Store className="w-3 h-3 inline mr-0.5" /> Offering</> : <><Gift className="w-3 h-3 inline mr-0.5" /> Gift</>}
                   </span>
                   <span className={`px-2 py-0.5 rounded-full text-xs ${(URGENCY_CONFIG[wish.urgency as keyof typeof URGENCY_CONFIG] || URGENCY_CONFIG.low).bg} ${(URGENCY_CONFIG[wish.urgency as keyof typeof URGENCY_CONFIG] || URGENCY_CONFIG.low).color}`}>
                     <Clock className="w-2.5 h-2.5 inline mr-1" />
@@ -700,7 +700,7 @@ export default function ExchangeDiscovery({ typeFilter }: ExchangeDiscoveryProps
                   )}
                 </div>
                 <span className="text-xs text-lavender/30">
-                  {CATEGORY_EMOJIS[wish.category]}
+                  {(() => { const Icon = CATEGORY_ICONS[wish.category] || Sparkles; return <Icon className="w-3.5 h-3.5" />; })()}
                 </span>
               </div>
 
@@ -777,13 +777,13 @@ export default function ExchangeDiscovery({ typeFilter }: ExchangeDiscoveryProps
                     </span>
                   )}
                   {wish.fundsRequired > 0 && (
-                    <span className="text-magenta-400">
-                      💰 ${(wish.fundsRequired / 100).toFixed(2)} needed
+                    <span className="text-magenta-400 flex items-center gap-1">
+                      <Coins className="w-3 h-3" /> ${(wish.fundsRequired / 100).toFixed(2)} needed
                     </span>
                   )}
                   {wish.fundsAvailable > 0 && (
-                    <span className="text-gold-400">
-                      💰 ${(wish.fundsAvailable / 100).toFixed(2)} available
+                    <span className="text-gold-400 flex items-center gap-1">
+                      <Coins className="w-3 h-3" /> ${(wish.fundsAvailable / 100).toFixed(2)} available
                     </span>
                   )}
                 </div>
@@ -1005,7 +1005,7 @@ function WishDetailModal({ wish, findVendorById, onClose, onClaim }: { wish: any
                 ? 'bg-blue-400/10 text-blue-300'
                 : 'bg-gold-400/10 text-gold-300'
             }`}>
-              {wish.type === 'wish' ? '💫 Wish' : wish.type === 'offering' ? '🏪 Offering' : '🎁 Gift'}
+              {wish.type === 'wish' ? <><Sparkles className="w-3 h-3 inline mr-0.5" /> Wish</> : wish.type === 'offering' ? <><Store className="w-3 h-3 inline mr-0.5" /> Offering</> : <><Gift className="w-3 h-3 inline mr-0.5" /> Gift</>}
             </span>
             {u && (
               <span className={`px-2 py-0.5 rounded-full text-xs ${u.bg} ${u.color}`}>
@@ -1028,7 +1028,7 @@ function WishDetailModal({ wish, findVendorById, onClose, onClaim }: { wish: any
           <p className="text-sm text-lavender/40">
             {isOffering ? `Offered by ${wish.vendorName || wish.postedByName || 'Unknown'}` : `Posted by ${wish.postedByName || 'Unknown'}`}
             {' • '}
-            {wish.category || 'Uncategorized'} {CATEGORY_EMOJIS[wish.category || 'Other'] || '✨'}
+            {wish.category || 'Uncategorized'} {(() => { const Icon = CATEGORY_ICONS[wish.category || 'Other'] || Sparkles; return <Icon className="w-3 h-3 inline" />; })()}
           </p>
         </div>
 

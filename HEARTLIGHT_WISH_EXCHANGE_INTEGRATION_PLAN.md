@@ -131,8 +131,8 @@ Transform the Heartlight Collective into the unified platform where:
 - 12 Codes awareness
 - Color mappings (❤️→Gold, 🌍→Magenta, ♾️→Lavender)
 
-## Connection to Atlas Island
-- Atlas Island = conscious co-creator community
+## Connection to Heartlightia
+- Heartlightia = conscious co-creator community
 - Heartlight Collective = mutual aid resource collective
 - Heartlight Wish Exchange = smart matching system
 

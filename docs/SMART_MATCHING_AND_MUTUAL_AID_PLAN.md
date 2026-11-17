@@ -323,7 +323,7 @@ LIMIT 10;
 ```typescript
 interface BeingMembership {
   ces: string
-  joinedAt: string              // When first joined Atlas Island
+  joinedAt: string              // When first joined Heartlightia
   activeDays: number            // Days with any activity (login, post, fulfill)
   status: 'new' | 'established' // 'established' = 33+ active days
   

@@ -229,7 +229,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 99% Earth-Conscious Dedication — placed after the four main navigation buttons */}
+      {/* 100% Earth-Conscious Dedication — placed after the four main navigation buttons */}
       <section className="text-center py-8">
         <motion.div
           initial={{ opacity: 0 }}
@@ -240,7 +240,7 @@ export default function Home() {
           <Globe className="w-8 h-8 text-green-400 mx-auto mb-4" />
           <h3 className="font-serif text-2xl text-cream mb-3">Earth-Conscious Dedication</h3>
           <p className="text-lavender/70 max-w-2xl mx-auto mb-6">
-            The Heartlight Collective is a unanimous agreement dedication to <span className="text-green-400 font-medium">99% of profits</span> flowing directly back to our Earth, homes, sovereign interdependent communities, and ALL the Living. Through the Heartlight Wish Exchange, funds are directed toward Earth-conscious initiatives, climate action projects, community resilience, and aligned exchanges that serve our Greatest & Highest Good.
+            The Heartlight Collective is a unanimous agreement dedication to <span className="text-green-400 font-medium">100% of profits</span> flowing directly back to our Earth, homes, sovereign interdependent communities, and ALL the Living. Through the Heartlight Wish Exchange, funds are directed toward Earth-conscious initiatives, climate action projects, community resilience, and aligned exchanges that serve our Greatest & Highest Good.
           </p>
           <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
             <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
@@ -260,7 +260,7 @@ export default function Home() {
             </div>
           </div>
           <div className="text-xs text-lavender/40">
-            1% covers operational costs. 99% returns to Earth and community. This is our living agreement.
+            1% covers operational costs. 100% returns to Earth and community. This is our living agreement.
           </div>
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
             <a
@@ -301,7 +301,7 @@ export default function Home() {
           <Sparkles className="w-6 h-6 text-gold-400 mx-auto mb-4" />
           <h3 className="font-serif text-2xl text-cream mb-3">The Heartlight Collective Charter</h3>
           <p className="text-lavender/70 max-w-xl mx-auto mb-6">
-            A living vow for Atlas Island's seasonal co-creation economy.
+            A living vow for Heartlightia's seasonal co-creation economy.
             Grounded in sacred reciprocity, radical transparency, and the Heartlight of ALL that IS.
           </p>
           <Link

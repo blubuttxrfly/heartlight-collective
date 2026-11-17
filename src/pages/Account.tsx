@@ -1,18 +1,18 @@
 // ─────────────────────────────────────────────────────────────
 //  Heartlight Collective — Account Page
-//  Atlas Island email binding, broadcast consent, and account security
+//  Heartlightia email binding, broadcast consent, and account security
 // ─────────────────────────────────────────────────────────────
 
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Megaphone, Check, AlertTriangle, Shield, ArrowLeft, Loader2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { fetchAtlasMe, bindCesToAtlasUser, requestMagicLink } from '../lib/atlasAuth'
+import { fetchHeartlightMe, bindCesToHeartlightUser, requestMagicLink } from '../lib/heartlightAuth'
 import { useSession } from '../lib/session'
 
 export default function Account() {
   const { user } = useSession()
-  const [atlasEmail, setAtlasEmail] = useState('')
+  const [heartlightEmail, setHeartlightEmail] = useState('')
   const [atlasCes, setAtlasCes] = useState('')
   const [email, setEmail] = useState('')
   const [broadcastOptIn, setBroadcastOptIn] = useState(false)
@@ -21,20 +21,20 @@ export default function Account() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
-  // Load current Atlas identity in the background
+  // Load current Heartlight identity in the background
   useEffect(() => {
     let mounted = true
-    fetchAtlasMe()
+    fetchHeartlightMe()
       .then((me) => {
         if (!mounted) return
         if (me.success && me.user) {
-          setAtlasEmail(me.user.email)
+          setHeartlightEmail(me.user.email)
           setAtlasCes(me.user.cesProfileId || '')
           setEmail(me.user.email)
         }
       })
       .catch((err) => {
-        console.warn('[Account] Could not load Atlas identity:', err)
+        console.warn('[Account] Could not load Heartlight identity:', err)
       })
     return () => { mounted = false }
   }, [])
@@ -73,10 +73,10 @@ export default function Account() {
     if (!user?.ces) return
     setLoading(true)
     try {
-      const bind = await bindCesToAtlasUser(user.ces)
+      const bind = await bindCesToHeartlightUser(user.ces)
       if (bind.success) {
         setStatus('bound')
-        setMessage(`C.E.S. ${user.ces} is now bound to ${atlasEmail}.`)
+        setMessage(`C.E.S. ${user.ces} is now bound to ${heartlightEmail}.`)
       } else {
         setStatus('error')
         setError(bind.error || 'Could not bind C.E.S.')
@@ -104,7 +104,7 @@ export default function Account() {
           <Shield className="w-10 h-10 text-gold-400 mx-auto mb-3" />
           <h1 className="font-serif text-3xl text-cream mb-2">C.E.S. Account</h1>
           <p className="text-sm text-lavender/60 mb-6">
-            Manage the email identity that secures your C.E.S. across all Atlas Island subdomains.
+            Manage the email identity that secures your C.E.S. across all Heartlightia subdomains.
           </p>
         </div>
 
@@ -114,7 +114,7 @@ export default function Account() {
           <div className="space-y-3 text-sm">
             <div className="flex justify-between items-center">
               <span className="text-lavender/60">Email:</span>
-              <span className="text-cream">{atlasEmail || 'Not connected'}</span>
+              <span className="text-cream">{heartlightEmail || 'Not connected'}</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-lavender/60">Bound C.E.S.:</span>
@@ -162,14 +162,14 @@ export default function Account() {
           </button>
 
           {/* Manual bind option for signed-in C.E.S. users */}
-          {user?.ces && atlasEmail && atlasCes !== user.ces && (
+          {user?.ces && heartlightEmail && atlasCes !== user.ces && (
             <button
               type="button"
               onClick={handleBindNow}
               disabled={loading}
               className="w-full py-2 rounded-xl border border-lavender/20 text-lavender/70 hover:text-cream hover:border-lavender/40 transition-all text-sm"
             >
-              Bind C.E.S. {user.ces} to {atlasEmail} now
+              Bind C.E.S. {user.ces} to {heartlightEmail} now
             </button>
           )}
 
@@ -216,7 +216,7 @@ export default function Account() {
               onChange={(e) => setBroadcastOptIn(e.target.checked)}
             />
             <span className="text-sm text-lavender/70">
-              I consent to receive Heartlight Collective & Atlas Island broadcasts and updates. I can change this anytime.
+              I consent to receive Heartlight Collective & Heartlightia broadcasts and updates. I can change this anytime.
             </span>
           </label>
         </div>
