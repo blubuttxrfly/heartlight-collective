@@ -272,25 +272,25 @@ export function ExchangeRequestModal({
     const dedicationOfProfits = monetaryCents > 0
       ? {
           enabled: true,
-          percentage: 99,
+          percentage: 100,
           destinations: [
-            'Earth Conscious Initiatives & Technology 🌍',
+            'Healing Earth Initiatives & Technology 🌍',
             'Preserving Ancient Wisdom of our Ancestors 📜',
             'Sovereign Interdependent Communities 🏠',
             'Healing & Art 💗',
-            'ALL the Living ♾️',
+            'ALL Living Beings ♾️',
           ],
-          customNotes: '1% covers operational costs. This is our unanimous living agreement.',
+          customNotes: '100% of profits flow back to the co-creators. This is our unanimous living agreement.',
         }
       : {
           enabled: true,
-          percentage: 99,
+          percentage: 100,
           destinations: [
-            'Earth Conscious Initiatives & Technology 🌍',
+            'Healing Earth Initiatives & Technology 🌍',
             'Preserving Ancient Wisdom of our Ancestors 📜',
             'Sovereign Interdependent Communities 🏠',
             'Healing & Art 💗',
-            'ALL the Living ♾️',
+            'ALL Living Beings ♾️',
           ],
           customNotes: 'No monetary component in this exchange. Dedication held for future monetary flows.',
         }

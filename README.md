@@ -1,8 +1,8 @@
 # Heartlight Collective & Wish Exchange 💗🌍💫
 
-**A conscious co-creator community for Earth-conscious initiatives that continually cycle within itself with & for our Earth.**
+**A conscious co-creator community for Healing Earth Initiatives that continually cycle within itself with & for our Earth.**
 
-99% flows back to Earth and ALL the Living. The 1% honors how we are One of ALL.
+100% of profits flow back to the co-creators. This is our unanimous living agreement.
 
 ---
 
@@ -62,9 +62,9 @@ Fulfillment Tracked in Flow Dashboard
 
 ---
 
-## 99% Earth-conscious Dedication 💗
+## Earth-Honoring Dedication 💗
 
-The Heartlight Collective dedicates **99% of all profits** flows back to Earth-conscious initiatives, climate action, sovereign communities, and ALL the Living. The **1% covers operational costs**. Essentially this means profits flow directly back into co-creating a better future here on our Earth.
+The Heartlight Collective dedicates **100% of all profits** to flow back to Healing Earth Initiatives, Sovereign Interdependent Communities, and ALL Living Beings. This is our unanimous living agreement — profits flow directly back into co-creating a better future here on our Earth.
 
 This is our unanimous living agreement. It is visible in every exchange, tracked in the Flow, and woven into our charter.
 

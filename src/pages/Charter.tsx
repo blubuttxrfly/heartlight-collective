@@ -116,9 +116,11 @@ const offeringTypes = [
 ]
 
 const dedications = [
-  { emoji: '🌍', title: 'Earth Initiatives', body: 'Climate action, renewable energy, regeneration, and healing.' },
-  { emoji: '🏠', title: 'Sovereign Homes', body: 'Community spaces, housing, mutual aid, and interdependence.' },
-  { emoji: '♾️', title: 'ALL the Living', body: 'Biodiversity, ecosystems, collective flourishing, and thrival.' },
+  { emoji: '🌍', title: 'Earth Conscious Initiatives & Technology', body: 'Climate action, renewable energy, regeneration, and healing.' },
+  { emoji: '🏠', title: 'Sovereign Interdependent Communities', body: 'Community spaces, housing, mutual aid, and interdependence.' },
+  { emoji: '♾️', title: 'ALL Living Beings', body: 'Biodiversity, ecosystems, collective flourishing, and thrival.' },
+  { emoji: '🤝', title: 'Mutual Aid', body: 'Direct being-to-being resource sharing, community funds, and collective care.' },
+  { emoji: '📚', title: 'Learning & Education', body: 'Sacred knowledge sharing, wisdom keeping, and intergenerational teaching.' },
 ]
 
 function SectionTitle({ icon: Icon, children }: { icon?: React.ElementType; children: React.ReactNode }) {
@@ -184,21 +186,21 @@ export default function Charter() {
       </motion.div>
 
       <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="mb-12">
-        <SectionTitle icon={Globe}>The Heartlight Collective & Earth Dedication</SectionTitle>
+        <SectionTitle icon={Globe}>The Heartlight Collective &amp; Earth-Honoring Dedication</SectionTitle>
         <div className="rounded-2xl border border-green-400/20 bg-green-400/5 p-8 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(74,222,128,0.07),transparent_65%)] pointer-events-none" />
           <div className="relative z-10">
             <p className="font-serif italic text-lg text-green-300 leading-relaxed mb-6 max-w-2xl mx-auto text-center">
               The Heartlight Collective is a unanimous agreement dedication to directing{' '}
-              <span className="text-green-400 font-medium">100% of all profits</span> back to our Earth, homes,
-              sovereign interdependent communities, and ALL the Living.
+              <span className="text-green-400 font-medium">100% of all profits</span> back to our Earth,
+              interdependent communities, and ALL Living Beings.
             </p>
             <p className="text-sm text-lavender/70 leading-relaxed mb-6 max-w-2xl mx-auto text-center">
-              Through the Wish & Gift Exchange, funds flow toward Earth-conscious initiatives, climate action projects,
+              Through the Wish & Gift Exchange, funds flow toward Healing Earth Initiatives, climate action projects,
               community resilience, regenerative systems, and aligned exchanges that serve our Greatest & Highest Good.
               This is not a donation — this is a sacred reallocation of energy back to the living systems that sustain us all.
             </p>
-            <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
               {dedications.map((d) => (
                 <div key={d.title} className="rounded-xl border border-green-400/10 bg-void-800/40 p-4 text-center">
                   <div className="text-3xl mb-2">{d.emoji}</div>
@@ -208,7 +210,7 @@ export default function Charter() {
               ))}
             </div>
             <p className="text-xs text-lavender/40 text-center">
-              1% covers operational costs. 100% returns to Earth and community. This is our living agreement, honored by every Co-Creator in the Heartlight Exchange.
+              100% of profits flow back to the co-creators. This is our living agreement, honored by every Co-Creator in the Heartlight Exchange.
             </p>
           </div>
         </div>

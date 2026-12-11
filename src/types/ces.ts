@@ -678,8 +678,8 @@ export interface ExchangeAgreement {
   // --- DEDICATION OF PROFITS ---
   dedicationOfProfits?: {
     enabled: boolean;
-    percentage: number;           // default 99 for Heartlight Collective
-    destinations: string[];         // e.g. ['Earth-conscious initiatives', 'Preserving Ancient Wisdom', 'Sovereign Interdependent Communities', 'Healing & Art', 'ALL the Living']
+    percentage: number;           // default 100 for Heartlight Collective
+    destinations: string[];         // e.g. ['Healing Earth Initiatives', 'Preserving Ancient Wisdom', 'Sovereign Interdependent Communities', 'Healing & Art', 'ALL Living Beings']
     customNotes?: string;
   };
   // --- SCHEDULE ---

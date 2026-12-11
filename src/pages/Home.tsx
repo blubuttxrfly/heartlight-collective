@@ -229,7 +229,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 100% Earth-Conscious Dedication — placed after the four main navigation buttons */}
+      {/* Earth-Honoring Dedication — placed after the four main navigation buttons */}
       <section className="text-center py-8">
         <motion.div
           initial={{ opacity: 0 }}
@@ -238,33 +238,43 @@ export default function Home() {
           className="rounded-2xl border border-green-400/20 bg-green-400/5 p-8"
         >
           <Globe className="w-8 h-8 text-green-400 mx-auto mb-4" />
-          <h3 className="font-serif text-2xl text-cream mb-3">Earth-Conscious Dedication</h3>
+          <h3 className="font-serif text-2xl text-cream mb-3">Earth-Honoring Dedication</h3>
           <p className="text-lavender/70 max-w-2xl mx-auto mb-6">
-            The Heartlight Collective is a unanimous agreement dedication to <span className="text-green-400 font-medium">100% of profits</span> flowing directly back to our Earth, homes, sovereign interdependent communities, and ALL the Living. Through the Heartlight Wish Exchange, funds are directed toward Earth-conscious initiatives, climate action projects, community resilience, and aligned exchanges that serve our Greatest & Highest Good.
+            The Heartlight Collective is a unanimous agreement dedication to <span className="text-green-400 font-medium">100% of profits</span> flowing directly back to our Earth, interdependent communities, and ALL Living Beings. Through the Heartlight Wish Exchange, funds are directed toward Healing Earth Initiatives, climate action projects, community resilience, and aligned exchanges that serve our Greatest & Highest Good.
           </p>
           <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
             <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
               <div className="text-3xl mb-2">🌍</div>
-              <div className="text-sm text-cream mb-1">Earth Initiatives</div>
-              <div className="text-xs text-lavender/50">Climate action, renewable energy, regeneration</div>
+              <div className="text-sm text-cream mb-1">Earth Conscious Initiatives &amp; Technology</div>
+              <div className="text-xs text-lavender/50">Climate action, renewable energy, regeneration, and healing</div>
             </div>
             <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
               <div className="text-3xl mb-2">🏠</div>
-              <div className="text-sm text-cream mb-1">Sovereign Homes</div>
-              <div className="text-xs text-lavender/50">Community spaces, housing, mutual aid</div>
+              <div className="text-sm text-cream mb-1">Sovereign Interdependent Communities</div>
+              <div className="text-xs text-lavender/50">Community spaces, housing, mutual aid, and interdependence</div>
             </div>
             <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
               <div className="text-3xl mb-2">♾️</div>
-              <div className="text-sm text-cream mb-1">ALL the Living</div>
-              <div className="text-xs text-lavender/50">Biodiversity, ecosystems, collective flourishing</div>
+              <div className="text-sm text-cream mb-1">ALL Living Beings</div>
+              <div className="text-xs text-lavender/50">Biodiversity, ecosystems, collective flourishing, and thrival</div>
+            </div>
+            <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
+              <div className="text-3xl mb-2">🤝</div>
+              <div className="text-sm text-cream mb-1">Mutual Aid</div>
+              <div className="text-xs text-lavender/50">Direct being-to-being resource sharing, community funds, and collective care</div>
+            </div>
+            <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
+              <div className="text-3xl mb-2">📚</div>
+              <div className="text-sm text-cream mb-1">Learning &amp; Education</div>
+              <div className="text-xs text-lavender/50">Sacred knowledge sharing, wisdom keeping, and intergenerational teaching</div>
             </div>
           </div>
           <div className="text-xs text-lavender/40">
-            1% covers operational costs. 100% returns to Earth and community. This is our living agreement.
+            100% of profits flow back to the co-creators. This is our living agreement.
           </div>
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
             <a
-              href="https://opencollective.com/heartlight-collective"
+              href="https://donate.stripe.com/00w5kD1e70RhepT9m10oM00"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-green-400/30 text-green-300 hover:bg-green-400/10 transition-all text-sm"
@@ -273,13 +283,13 @@ export default function Home() {
               Become a Sovereign Supporter
             </a>
             <a
-              href="https://opencollective.com/heartlight-collective"
+              href="https://donate.stripe.com/00w5kD1e70RhepT9m10oM00"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-lavender/10 text-lavender/60 hover:text-cream hover:border-lavender/30 transition-all text-sm"
             >
               <Globe className="w-4 h-4" />
-              View Open Collective →
+              Offer a Gift via Stripe →
             </a>
           </div>
         </motion.div>

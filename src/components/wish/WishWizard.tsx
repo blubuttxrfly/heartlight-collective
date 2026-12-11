@@ -41,7 +41,7 @@ const STEP_LABELS: Record<WizardStep, string> = {
 }
 
 /* ─── Agreement Text ─── */
-const SACRED_AGREEMENT_TEXT = `The Heartlight Collective gives and receives with sovereignty, interdependence, authentic joy, conscious awareness, balance, harmony, justice, peace, and upholding the sanctity of our Earth and ALL the Living.
+const SACRED_AGREEMENT_TEXT = `The Heartlight Collective gives and receives with sovereignty, interdependence, authentic joy, conscious awareness, balance, harmony, justice, peace, and upholding the sanctity of our Earth and ALL Living Beings.
 
 We have a unanimous agreement that 100% of profits flow back to the co-creators, and we co-create a being-first wish & gift exchange.
 

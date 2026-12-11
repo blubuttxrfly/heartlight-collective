@@ -369,15 +369,15 @@ export function ExchangeAgreementEditor({ agreement: initialAgreement, onClose, 
 
   const defaultDedication = {
     enabled: true,
-    percentage: 99,
+    percentage: 100,
     destinations: [
-      'Earth Conscious Initiatives & Technology 🌍',
+      'Healing Earth Initiatives & Technology 🌍',
       'Preserving Ancient Wisdom of our Ancestors 📜',
       'Sovereign Interdependent Communities 🏠',
       'Healing & Art 💗',
-      'ALL the Living ♾️',
+      'ALL Living Beings ♾️',
     ],
-    customNotes: '1% covers operational costs. This is our unanimous living agreement.',
+    customNotes: '100% of profits flow back to the co-creators. This is our unanimous living agreement.',
   }
 
   const updateDedication = useCallback((patch: Partial<ExchangeAgreement['dedicationOfProfits']>) => {
@@ -1587,7 +1587,7 @@ export function ExchangeAgreementEditor({ agreement: initialAgreement, onClose, 
             )}
             {!agreement.dedicationOfProfits?.enabled && (
               <p className="text-xs text-lavender/50 italic mt-2">
-                The Heartlight Collective dedicates 100% of profits to Earth-Conscious Initiatives and Advanced Technology, Preserving Ancient Wisdom, Sovereign Interdependent Communities, Healing & Art, and ALL the Living. 1% covers operational costs.
+                The Heartlight Collective dedicates 100% of profits to Healing Earth Initiatives & Technology, Preserving Ancient Wisdom, Sovereign Interdependent Communities, Healing & Art, and ALL Living Beings. This is our unanimous living agreement.
               </p>
             )}
           </div>
