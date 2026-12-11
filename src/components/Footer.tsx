@@ -41,6 +41,10 @@ export default function Footer() {
           <Link to="/flow" className="hover:text-gold-400 transition-colors">
             Flow
           </Link>
+          <span>·</span>
+          <a href="https://morphoenix.org" target="_blank" rel="noopener noreferrer" className="hover:text-gold-400 transition-colors">
+            Magikademy
+          </a>
         </div>
 
         {/* Admin Panel Access */}

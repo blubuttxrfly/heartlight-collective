@@ -2,22 +2,8 @@ import { motion } from 'framer-motion'
 import { Heart, Globe, Infinity, TrendingUp, ArrowRight, Sparkles, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-/* ─── Mock Data ─── */
-const treasuryStats = {
-  totalPooled: 12847.56,
-  monthlyInflow: 2340.00,
-  activeContributors: 12,
-  sovereignSupporters: 7,
-  recentTransactions: [
-    { id: 1, type: 'inflow' as const, amount: 500.00, from: 'Sovereign Supporter', date: '2026-05-28' },
-    { id: 2, type: 'inflow' as const, amount: 250.00, from: 'Heartlight Exchange', date: '2026-05-25' },
-    { id: 3, type: 'allocation' as const, amount: 800.00, to: 'Sanctuary Operations', date: '2026-05-20' },
-    { id: 4, type: 'inflow' as const, amount: 120.00, from: 'Community Offering', date: '2026-05-18' },
-  ],
-}
-
 /* ─── Components ─── */
-function TreasuryCard() {
+function TransparencyCard() {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -27,48 +13,44 @@ function TreasuryCard() {
     >
       <div className="flex items-center gap-2 mb-4">
         <TrendingUp className="w-5 h-5 text-gold-400" />
-        <h2 className="font-serif text-xl text-gold-300">Live Treasury</h2>
-        <span className="ml-auto px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 text-xs">
-          Live
+        <h2 className="font-serif text-xl text-gold-300">Collective Transparency</h2>
+        <span className="ml-auto px-2 py-0.5 rounded-full bg-lavender/20 text-lavender/70 text-xs">
+          Open Within
         </span>
       </div>
 
-      <div className="mb-6">
-        <p className="text-lavender/60 text-sm mb-1">Total Pooled Resources</p>
-        <p className="font-serif text-4xl text-gold-shimmer">
-          ${treasuryStats.totalPooled.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+      <p className="text-lavender/70 text-sm leading-relaxed mb-6">
+        The Heartlight Collective holds an open transparency policy for all Total Collective Resources.
+        This transparency is available within the Collective through the Flow dashboard, honoring the peace
+        and privacy of every individual within our circle. Upon joining the Heartlight Collective, beings
+        gain access to witness how abundance flows through our shared resources.
+      </p>
+
+      <div className="grid sm:grid-cols-3 gap-4 mb-6">
+        <div className="text-center rounded-xl border border-gold-400/10 bg-void-900/40 p-4">
+          <TrendingUp className="w-5 h-5 text-gold-400 mx-auto mb-2" />
+          <p className="text-xs text-lavender/60 leading-relaxed">Total Collective Resources visible in the Flow dashboard</p>
+        </div>
+        <div className="text-center rounded-xl border border-heartlight-green/10 bg-void-900/40 p-4">
+          <Heart className="w-5 h-5 text-heartlight-green mx-auto mb-2" />
+          <p className="text-xs text-lavender/60 leading-relaxed">Open to all Co-Creators within the Collective</p>
+        </div>
+        <div className="text-center rounded-xl border border-lavender/10 bg-void-900/40 p-4">
+          <Infinity className="w-5 h-5 text-lavender mx-auto mb-2" />
+          <p className="text-xs text-lavender/60 leading-relaxed">Honoring individual privacy and peace of our beings</p>
+        </div>
+      </div>
+
+      <div className="text-center">
+        <Link
+          to="/flow"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold-400/30 text-gold-300 hover:bg-gold-400/10 transition-all text-sm"
+        >
+          Explore the Flow Dashboard <ArrowRight className="w-4 h-4" />
+        </Link>
+        <p className="text-xs text-lavender/40 mt-3">
+          Join the Heartlight Collective to access full transparency
         </p>
-      </div>
-
-      <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="text-center">
-          <p className="text-2xl font-serif text-magenta-400">${treasuryStats.monthlyInflow.toLocaleString()}</p>
-          <p className="text-xs text-lavender/50">Monthly Inflow</p>
-        </div>
-        <div className="text-center">
-          <p className="text-2xl font-serif text-gold-400">{treasuryStats.activeContributors}</p>
-          <p className="text-xs text-lavender/50">Contributors</p>
-        </div>
-        <div className="text-center">
-          <p className="text-2xl font-serif text-lavender">{treasuryStats.sovereignSupporters}</p>
-          <p className="text-xs text-lavender/50">Sovereign Supporters</p>
-        </div>
-      </div>
-
-      <div className="border-t border-gold-400/10 pt-4">
-        <p className="text-xs text-lavender/50 mb-3">Recent Activity</p>
-        <div className="space-y-2">
-          {treasuryStats.recentTransactions.map((tx) => (
-            <div key={tx.id} className="flex items-center justify-between text-sm">
-              <span className="text-lavender/70">
-                {tx.type === 'inflow' ? '↑' : '↓'} {tx.from || tx.to}
-              </span>
-              <span className={tx.type === 'inflow' ? 'text-green-400' : 'text-magenta-400'}>
-                {tx.type === 'inflow' ? '+' : '-'}${tx.amount.toFixed(2)}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
     </motion.div>
   )
@@ -242,7 +224,7 @@ export default function Home() {
           <p className="text-lavender/70 max-w-2xl mx-auto mb-6">
             The Heartlight Collective is a unanimous agreement dedication to <span className="text-green-400 font-medium">100% of profits</span> flowing directly back to our Earth, interdependent communities, and ALL Living Beings. Through the Heartlight Wish Exchange, funds are directed toward Healing Earth Initiatives, climate action projects, community resilience, and aligned exchanges that serve our Greatest & Highest Good.
           </p>
-          <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
             <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
               <div className="text-3xl mb-2">🌍</div>
               <div className="text-sm text-cream mb-1">Earth Conscious Initiatives &amp; Technology</div>
@@ -251,7 +233,7 @@ export default function Home() {
             <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
               <div className="text-3xl mb-2">🏠</div>
               <div className="text-sm text-cream mb-1">Sovereign Interdependent Communities</div>
-              <div className="text-xs text-lavender/50">Community spaces, housing, mutual aid, and interdependence</div>
+              <div className="text-xs text-lavender/50">Community spaces, housing, communal and interdependent living</div>
             </div>
             <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
               <div className="text-3xl mb-2">♾️</div>
@@ -266,7 +248,12 @@ export default function Home() {
             <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
               <div className="text-3xl mb-2">📚</div>
               <div className="text-sm text-cream mb-1">Learning &amp; Education</div>
-              <div className="text-xs text-lavender/50">Sacred knowledge sharing, wisdom keeping, and intergenerational teaching</div>
+              <div className="text-xs text-lavender/50">Sacred knowledge sharing, wisdom exchange, and intergenerational teaching</div>
+            </div>
+            <div className="rounded-xl border border-green-400/10 bg-void-800/40 p-4">
+              <div className="text-3xl mb-2">🎨</div>
+              <div className="text-sm text-cream mb-1">Community Art &amp; Healing</div>
+              <div className="text-xs text-lavender/50">Creative expression and energy healing in various modalities as living contribution</div>
             </div>
           </div>
           <div className="text-xs text-lavender/40">
@@ -295,9 +282,9 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Treasury Stats */}
+      {/* Collective Transparency */}
       <section className="mb-12">
-        <TreasuryCard />
+        <TransparencyCard />
       </section>
 
       {/* Charter Teaser */}

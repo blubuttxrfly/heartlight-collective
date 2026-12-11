@@ -117,10 +117,11 @@ const offeringTypes = [
 
 const dedications = [
   { emoji: '🌍', title: 'Earth Conscious Initiatives & Technology', body: 'Climate action, renewable energy, regeneration, and healing.' },
-  { emoji: '🏠', title: 'Sovereign Interdependent Communities', body: 'Community spaces, housing, mutual aid, and interdependence.' },
+  { emoji: '🏠', title: 'Sovereign Interdependent Communities', body: 'Community spaces, housing, communal and interdependent living.' },
   { emoji: '♾️', title: 'ALL Living Beings', body: 'Biodiversity, ecosystems, collective flourishing, and thrival.' },
   { emoji: '🤝', title: 'Mutual Aid', body: 'Direct being-to-being resource sharing, community funds, and collective care.' },
-  { emoji: '📚', title: 'Learning & Education', body: 'Sacred knowledge sharing, wisdom keeping, and intergenerational teaching.' },
+  { emoji: '📚', title: 'Learning & Education', body: 'Sacred knowledge sharing, wisdom exchange, and intergenerational teaching.' },
+  { emoji: '🎨', title: 'Community Art & Healing', body: 'Creative expression and energy healing in various modalities as living contribution.' },
 ]
 
 function SectionTitle({ icon: Icon, children }: { icon?: React.ElementType; children: React.ReactNode }) {
