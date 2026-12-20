@@ -906,6 +906,17 @@ export interface UnregisteredProfile {
   createdAt: string;
 }
 
+/** Lightweight guest profile for exchange bookings (no full C.E.S. required) */
+export interface GuestProfile {
+  id: string;                 // "guest_" + uuid
+  name: string;
+  email: string;              // Required for confirmation emails
+  phone?: string;
+  preferredContactMethod: 'email' | 'phone' | 'text';
+  notes?: string;             // e.g., accessibility needs
+  createdAt: string;
+}
+
 /** Vendor Shops may represent many kinds of co-operations. */
 export type VendorShopType =
   | 'organization'

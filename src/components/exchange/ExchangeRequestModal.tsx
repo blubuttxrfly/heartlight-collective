@@ -2,6 +2,8 @@ import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { X, Heart, ArrowRight, Store, MessageSquare, ScrollText, CreditCard, UsersRound, AlertCircle, Clock, Calendar as CalendarIcon, CalendarDays, MapPin, Video, Sparkles } from 'lucide-react'
 import { useStorage } from '../../lib/storage'
+import { preScanMessage, serverScanMessage } from '../../lib/protectivePresence'
+import { RaysOfHeartlight } from '../RaysOfHeartlight'
 import type { OfferingItem, VendorRecord, ExchangeAgreement, ExchangeRequest, ExchangeRole, PaymentMethodType, ScheduledMeeting, AvailabilityBlock, AgreementParty, QuestItem, ProposedMeetingSlot, HybridPaymentConfig } from '../../types/ces'
 import { PAYMENT_METHOD_LABELS } from '../../lib/constants'
 import { googleCalendarEventUrl, downloadICS, formatMeetingTime } from '../../lib/calendar'
@@ -79,6 +81,8 @@ export function ExchangeRequestModal({
   const [proposedTerms, setProposedTerms] = useState('')
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType | ''>('')
   const [collectiveFundingRequested, setCollectiveFundingRequested] = useState(false)
+  const [collectiveBroadcast, setCollectiveBroadcast] = useState(false)
+  const [scanning, setScanning] = useState(false)
   const [error, setError] = useState('')
 
   const needsScheduling = offering.requiresScheduling || offering.offeringType === 'virtual_session' || offering.offeringType === 'work_study_exchange'
@@ -203,10 +207,31 @@ export function ExchangeRequestModal({
     }
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!message.trim()) {
       setError('Please share a resonance message so the provider can feel your intention.')
+      return
+    }
+
+    // ── Protective Presence scan ──
+    const clientScan = preScanMessage(message.trim())
+    if (clientScan.flagged) {
+      setError(clientScan.message || clientScan.reasons.join(' '))
+      return
+    }
+
+    setScanning(true)
+    const serverScan = await serverScanMessage({
+      guestEmail: '',
+      guestName: '',
+      message: message.trim(),
+      offeringTitle: offering.title,
+    })
+    setScanning(false)
+
+    if (serverScan.flagged) {
+      setError(serverScan.stewardMessage || 'Your message is being reviewed by the Collective. You will receive an update soon.')
       return
     }
 
@@ -760,14 +785,40 @@ export function ExchangeRequestModal({
             </span>
           </label>
 
+          {/* Collective broadcast option */}
+          <label className="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={collectiveBroadcast}
+              onChange={(e) => setCollectiveBroadcast(e.target.checked)}
+              className="w-4 h-4 mt-0.5 rounded border-lavender/20 bg-void-800 accent-violet-400"
+            />
+            <span className="text-sm text-lavender/70">
+              <span className="flex items-center gap-1.5 text-cream">
+                <Sparkles className="w-3.5 h-3.5 text-violet-300" /> Request from the whole Heartlight Collective
+              </span>
+              <span className="block text-xs text-lavender/40 mt-0.5">
+                {collectiveBroadcast
+                  ? 'Your wish will broadcast to all aligned co-creators who may fulfill it.'
+                  : 'Select this to cast your wish to all aligned co-creators rather than a single being.'}
+              </span>
+            </span>
+          </label>
+
+          {/* Rays of Heartlight attunement reference */}
+          <div className="pt-1">
+            <RaysOfHeartlight inline />
+          </div>
+
           <div className="pt-2">
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-gold-400/10 border border-gold-400/30 text-gold-300 hover:bg-gold-400/20 transition-all inline-flex items-center justify-center gap-2"
+              disabled={scanning}
+              className="w-full py-3.5 rounded-xl bg-gold-400/10 border border-gold-400/30 text-gold-300 hover:bg-gold-400/20 transition-all inline-flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              Open Resonance <ArrowRight className="w-4 h-4" />
+              {scanning ? 'Scanning...' : 'Open Resonance'} {!scanning && <ArrowRight className="w-4 h-4" />}
             </motion.button>
             <p className="text-xs text-lavender/40 text-center mt-3">
               This creates a private draft agreement between you and the provider.
